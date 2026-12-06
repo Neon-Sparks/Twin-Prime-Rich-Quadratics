@@ -1,2 +1,4 @@
 2026-12-06 08:42  version 1  run main  sizes 1-75  minutes=2.0  first seed 0
 2026-12-06 10:56  run main: finished sizes 1-75
+2026-12-06 11:34  version 2  run v2  sizes 20-75  minutes=2.0  first seed 0
+2026-12-06 12:24:13  run v2: stopped by the user after 48 digits (sizes 20-48 done, full time each)

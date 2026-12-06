@@ -12,7 +12,10 @@ runs in its own process.
 
   python software/twin_verify.py interval      proven range for every best A (the card; run when no search is running)
   python software/twin_verify.py exact [MAXD]  exact C2 from two class numbers for every best A up to MAXD digits (36)
-Results: results/twin_verified.json, keyed by A.
+  python software/twin_verify.py finalists [MAXD] [--run v2]
+                                               test T4: exact C2 for every finalist of each size up to MAXD; with
+                                               --run v2, for run 2 at the sizes where it beat run 1
+Results: results/twin_verified.json, keyed by A; results/twin_finalists.json and results/twin_finalists_v2.json.
 """
 import datetime
 import json
@@ -171,17 +174,27 @@ def _summarise(D, entry, sizes):
           f"{100 * entry['largest_rel_diff']:.4f}%", flush=True)
 
 
-def _save_final(res):
-    with open(FINAL + ".tmp", "w", encoding="utf-8") as f:
+def _save_final(res, path=None):
+    path = path or FINAL
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
-    os.replace(FINAL + ".tmp", FINAL)
+    os.replace(path + ".tmp", path)
 
 
-def finalists(maxd=36):
-    """Test T4: exact C2 for each size's finalists (main run; up to 5 different A), so near-ties are settled."""
+def finalists(maxd=36, run=None):
+    """Test T4: exact C2 for each size's finalists (up to 5 different A), so near-ties are settled.
+    run=None: the main run (results/twin_finalists.json). run="v2": run 2, only at sizes where it beat the main run
+    (results/twin_finalists_v2.json)."""
     import twin_digits as td
-    sizes = td.load().get("sizes", {})
-    res = json.load(open(FINAL, encoding="utf-8")) if os.path.exists(FINAL) else {}
+    d = td.load()
+    path = FINAL if run is None else FINAL.replace(".json", f"_{run}.json")
+    if run is None:
+        sizes = d.get("sizes", {})
+    else:
+        main, store = d.get("sizes", {}), d.get("runs", {}).get(run, {})
+        sizes = {D: r for D, r in store.items() if r.get("best") and D in main and main[D].get("best")
+                 and r["best"][0]["C2_1e8"] > main[D]["best"][0]["C2_1e8"] + 1e-12}
+    res = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     todo = []
     for D, rec in sorted(sizes.items(), key=lambda kv: int(kv[0])):
         if int(D) > maxd or not rec.get("best"):
@@ -207,11 +220,11 @@ def finalists(maxd=36):
                                                "h_A": got[str(x)]["h"], "h_A2": got[str(x + 2)]["h"],
                                                "rel_diff": (b["C2_1e8"] - c2) / c2})
                     _summarise(D, entry, sizes)
-                    _save_final(res)
+                    _save_final(res, path)
     for D in sorted(res, key=int):                     # sizes whose finalists were all in already
         if D in sizes and int(D) <= maxd:
             _summarise(D, res[D], sizes)
-    _save_final(res)
+    _save_final(res, path)
     print("DONE")
 
 
@@ -220,7 +233,9 @@ if __name__ == "__main__":
     if a[:1] == ["interval"]:
         interval()
     elif a[:1] == ["finalists"]:
-        finalists(int(a[1]) if len(a) > 1 else 36)
+        run = a[a.index("--run") + 1] if "--run" in a else None
+        a = [x for i, x in enumerate(a) if x != "--run" and (i == 0 or a[i - 1] != "--run")]
+        finalists(int(a[1]) if len(a) > 1 else 36, run)
     elif a[:1] == ["exact"]:
         exact(int(a[1]) if len(a) > 1 else 36)
     else:

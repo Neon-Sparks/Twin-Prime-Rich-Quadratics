@@ -25,6 +25,8 @@ LOGS = os.path.join(ROOT, "logs")
 STOP_FILE = os.path.join(RESULTS, "STOP")
 PAGE = os.path.join(HERE, "index.html")
 FIG = os.path.join(ROOT, "report", "figures", "twin_digits.png")
+FIG2 = os.path.join(ROOT, "report", "figures", "fig_run2.png")
+DATA = os.path.join(RESULTS, "twin_digits.json")
 PORTS = range(8790, 8800)
 HEADER = "X-Twin-Panel"
 
@@ -143,6 +145,40 @@ def stop(force=False):
         return {"ok": True, "note": "stop requested: the search stops at its next check (within a minute or so)"}
 
 
+redraw = {"data_time": None, "busy": False}
+
+
+def auto_redraw():
+    """Redraw the table and graphs in the background whenever twin_digits.json changes (a size has finished)."""
+    try:
+        t = os.path.getmtime(DATA)
+    except OSError:
+        return
+    with lock:
+        if redraw["busy"] or t == redraw["data_time"]:
+            return
+        redraw.update(busy=True, data_time=t)
+
+    def work():
+        try:
+            time.sleep(2)                                 # let the search finish writing the file
+            env = dict(os.environ, PYTHONIOENCODING="utf-8")
+            for args in (["twin_record.py"], ["twin_figures.py", "run2"]):
+                subprocess.run([sys.executable] + args, cwd=SOFT, env=env, capture_output=True, timeout=300,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        finally:
+            redraw["busy"] = False
+    threading.Thread(target=work, daemon=True).start()
+
+
+def newest_log():
+    try:
+        logs = [os.path.join(LOGS, f) for f in os.listdir(LOGS) if f.endswith(".log")]
+        return max(logs, key=os.path.getmtime) if logs else None
+    except OSError:
+        return None
+
+
 def tail(path, n=60):
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
@@ -177,6 +213,11 @@ def state():
                "seconds": round(time.time() - job["started"]) if job["started"] else None,
                "stop_requested": os.path.exists(STOP_FILE), "outside_search": outside_search()}
         lines = tail(job["log"]) if job["log"] else []
+    if cur["outside_search"] and not running:            # a search started from the command line: show its log
+        lg = newest_log()
+        cur.update(action="search started outside the panel", log=os.path.basename(lg) if lg else None, seconds=None)
+        lines = tail(lg) if lg else []
+    auto_redraw()
     rec = {}
     try:
         with open(os.path.join(RESULTS, "twin_record.json"), encoding="utf-8") as f:
@@ -184,14 +225,17 @@ def state():
     except (OSError, ValueError):
         pass
     try:
-        with open(os.path.join(RESULTS, "twin_digits.json"), encoding="utf-8") as f:
+        with open(DATA, encoding="utf-8") as f:
             raw = json.load(f)
         live = {D: r["best"][0] | {"method": r["method"]} for D, r in raw.get("sizes", {}).items() if r.get("best")}
+        run2 = {D: r["best"][0] | {"method": r["method"]} for D, r in raw.get("runs", {}).get("v2", {}).items()
+                if r.get("best")}
     except (OSError, ValueError, KeyError):
-        live = {}
-    return {"job": cur, "log": lines, "history": history[:15], "record": rec, "main_run": live,
+        live, run2 = {}, {}
+    return {"job": cur, "log": lines, "history": history[:15], "record": rec, "main_run": live, "run2": run2,
             "gpu": gpu_status(), "figure": os.path.exists(FIG),
             "figure_time": os.path.getmtime(FIG) if os.path.exists(FIG) else None,
+            "figure2_time": os.path.getmtime(FIG2) if os.path.exists(FIG2) else None,
             "actions": {k: {"card": v[0], "what": v[1]} for k, v in ACTIONS.items()}}
 
 
@@ -224,9 +268,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, f.read(), "text/html; charset=utf-8")
         if path == "/api/state":
             return self._send(200, state())
-        if path == "/figure.png" and os.path.exists(FIG):
-            with open(FIG, "rb") as f:
-                return self._send(200, f.read(), "image/png")
+        for name, fig in (("/figure.png", FIG), ("/figure2.png", FIG2)):
+            if path == name and os.path.exists(fig):
+                with open(fig, "rb") as f:
+                    return self._send(200, f.read(), "image/png")
         self._send(404, {"error": "not found"})
 
     def do_POST(self):

@@ -104,3 +104,24 @@ Selected sizes (all of them: results/twin_record.md):
   (10 digits), mean +0.05, spread 0.87. Exact check of the finalists up to 36 digits (T4): winner and order never
   change, largest difference 0.0104%.
 - Paper written from these results (paper/), with the repository at github.com/Neon-Sparks/Twin-Prime-Rich-Quadratics.
+
+**Run 2 (6 Dec, 11:34 to 12:24; T5 PASS; stopped by the user after 48 digits).** Same budget as run 1 (two minutes
+a size) but each size takes its own order of the forced residue combinations, and the class at 5 alternates.
+- 20 to 25 digits: identical to run 1 (both searched every combination there), which confirms those sizes.
+- 26 to 48 digits: run 2 higher at 14 of 23 sizes, lower at 8, mean +0.02, spread 0.18. The best value is now the
+  higher of the two runs; run 2 gave 14 new best values, up to +0.39 (46 digits: 14.771).
+- So from about 28 digits the values are best-found samples, not maxima: a two-minute search covers one or a few of
+  the 128 (30 digits) to 6.6 billion (45 digits) combinations, and a different start moves the result by about
+  plus or minus 0.2. This is the "identical local factor, different finite-search outcome" point above, measured.
+- Neither class at 5 wins on average (A = 4 mod 5 sizes +0.04, A = 2 mod 5 sizes +0.00), and the split of C2
+  between C(A) and C(A+2) follows the class at every size.
+
+**Why the best A end in 7 or 9, and what that does and does not show.** A must be odd (n^2 + n is even). At p = 5,
+w(5) is 2, 2, 1, 4, 1 for A = 0, 1, 2, 3, 4 mod 5, so classes 2 and 4 are the only ones with w = 1; for odd A these
+are exactly the A ending in 7 (A = 2 mod 5) and 9 (A = 4 mod 5). That the classes 2 and 4 maximise the factor at 5
+(1.25 against 0.9375, a ratio of 4/3) is proven. That the best A for the whole C2 is in one of them is only
+observed: the other primes can make up for a worse class at 5, and at small sizes they do. The complete searches
+give A = 5 (class 0) at 1 digit and A = 41 (class 1) at 2 digits, and at 3 digits the fifth best A is in class 1;
+from 4 to 12 digits all five finalists of every size are in class 2 or 4. From 20 digits the search forces class 2
+or 4 at 5, so it could not find a winner in another class there even if one existed.
+

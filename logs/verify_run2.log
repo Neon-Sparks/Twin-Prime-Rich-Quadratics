@@ -1,0 +1,17 @@
+C:\Users\mrmal\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+ 27 digits: 13.43966 < C2 < 13.47481  (estimate 13.45717)
+ 28 digits: 13.42320 < C2 < 13.46010  (estimate 13.44175)
+ 29 digits: 13.80314 < C2 < 13.84224  (estimate 13.82282)
+ 30 digits: 13.77607 < C2 < 13.81654  (estimate 13.79651)
+ 32 digits: 13.68138 < C2 < 13.72346  (estimate 13.70227)
+ 33 digits: 13.90662 < C2 < 13.95182  (estimate 13.92894)
+ 36 digits: 13.74061 < C2 < 13.78810  (estimate 13.76475)
+ 37 digits: 13.99816 < C2 < 14.04836  (estimate 14.02309)
+ 38 digits: 14.03823 < C2 < 14.08950  (estimate 14.06366)
+ 39 digits: 14.25716 < C2 < 14.31099  (estimate 14.28347)
+ 41 digits: 14.28151 < C2 < 14.33844  (estimate 14.31000)
+ 43 digits: 14.45436 < C2 < 14.51441  (estimate 14.48357)
+ 46 digits: 14.73871 < C2 < 14.80358  (estimate 14.77121)
+ 47 digits: 14.59886 < C2 < 14.66519  (estimate 14.63204)
+DONE 14; 0 outside

@@ -30,7 +30,7 @@
   table { border-collapse:collapse; width:100%; font-size:13px; }
   th, td { padding:4px 7px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
   th { color:var(--muted); font-weight:600; position:sticky; top:0; background:var(--card); }
-  td.l, th.l { text-align:left; } td.a { font-family:Consolas, monospace; font-size:12px; text-align:left; }
+  td.l, th.l { text-align:left; } td.up { color:#2e6b34; font-weight:600; } td.down { color:#8a3b2e; } td.a { font-family:Consolas, monospace; font-size:12px; text-align:left; }
   .scroll { max-height:420px; overflow:auto; }
   pre { margin:0; background:#f1f0eb; border-radius:6px; padding:9px 10px; max-height:300px; overflow:auto;
         font:12px/1.4 Consolas, monospace; white-space:pre-wrap; }
@@ -90,12 +90,13 @@
   </div>
   <div class="grid2">
     <section>
-      <h2>Main run: best A at each size so far</h2>
-      <div class="scroll"><table id="tbl"><thead><tr><th>digits</th><th>C2</th><th>C(A)</th><th>C(A+2)</th>
-        <th class="l">A</th><th class="l">search</th></tr></thead><tbody></tbody></table></div>
+      <h2>Best A at each size so far <span class="note">(run 1, and run 2 where it has reached)</span></h2>
+      <div class="scroll"><table id="tbl"><thead><tr><th>digits</th><th>run 1 C2</th><th>run 2 C2</th><th>change</th>
+        <th>C(A)</th><th>C(A+2)</th><th class="l">best A</th><th class="l">search</th></tr></thead><tbody></tbody></table></div>
     </section>
     <section>
-      <h2>Graph <span class="note">(rebuild with "Rebuild table and graph")</span></h2>
+      <h2>Graphs <span class="note">(redrawn by themselves each time a size finishes)</span></h2>
+      <img id="fig2" alt="run 2 against run 1, size by size" style="display:none;margin-bottom:10px">
       <img id="fig" alt="graph of the best twin constant at each size" style="display:none">
       <div id="nofig" class="note">no graph yet</div>
     </section>
@@ -103,7 +104,7 @@
 </main>
 <script>
 const $ = s => document.querySelector(s);
-let actions = {}, figTime = null;
+let actions = {}, figTime = null, fig2Time = null;
 
 async function post(path, body) {
   const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json", "X-Twin-Panel": "1"},
@@ -139,15 +140,26 @@ async function refresh() {
   $("#jobpill").textContent = j.running ? `running: ${j.action}` : "idle";
   $("#jobpill").className = "pill " + (j.running ? "run" : "idle");
   if (j.outside_search && !j.running) { $("#jobpill").textContent = "search running (started outside the panel)"; $("#jobpill").className = "pill run"; }
-  $("#jobinfo").textContent = j.action ?`${j.action}${j.running ? ` — running ${Math.floor(j.seconds/60)} min ${j.seconds%60} s` : " — finished"}${j.stop_requested ? " — stop requested" : ""}  (log: ${j.log})` : "none";
+  $("#jobinfo").textContent = j.action ?`${j.action}${j.running ? ` — running ${Math.floor(j.seconds/60)} min ${j.seconds%60} s` : (j.outside_search ? " — running" : " — finished")}${j.stop_requested ? " — stop requested" : ""}  (log: ${j.log})` : "none";
   const pre = $("#log"), atEnd = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 4;
   pre.textContent = s.log.join("\n");
   if (atEnd) pre.scrollTop = pre.scrollHeight;
   $("#history").innerHTML = s.history.length ? s.history.map(h => `${esc(h.started)} · ${esc(h.action)} · ${esc(h.status)}`).join("<br>") : "none yet";
-  const rows = Object.entries(s.main_run).sort((a, b) => +a[0] - +b[0]).map(([d, b]) =>
-    `<tr><td>${d}</td><td>${b.C2_1e8.toFixed(5)}</td><td>${b.C_A_1e8.toFixed(4)}</td><td>${b.C_A2_1e8.toFixed(4)}</td>` +
-    `<td class="a">${esc(b.A)}</td><td class="l">${esc(b.method)}</td></tr>`);
-  $("#tbl tbody").innerHTML = rows.join("") || `<tr><td colspan="6" class="l note">no sizes yet</td></tr>`;
+  const sizes = [...new Set([...Object.keys(s.main_run), ...Object.keys(s.run2 || {})])].sort((a, b) => +a - +b);
+  const rows = sizes.map(d => {
+    const a = s.main_run[d], b = (s.run2 || {})[d];
+    const best = !a ? b : !b ? a : (b.C2_1e8 > a.C2_1e8 + 1e-9 ? b : a);
+    let ch = "", cls = "";
+    if (a && b) { const v = b.C2_1e8 - a.C2_1e8;
+      ch = b.A === a.A ? "same A" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(5);
+      cls = b.A === a.A ? "" : (v > 1e-9 ? "up" : "down"); }
+    const who = a && b && a.A === b.A ? "both runs" : (best === b ? "run 2" : "run 1");
+    return `<tr><td>${d}</td><td>${a ? a.C2_1e8.toFixed(5) : ""}</td><td>${b ? b.C2_1e8.toFixed(5) : ""}</td>` +
+      `<td class="${cls}">${ch}</td><td>${best.C_A_1e8.toFixed(4)}</td><td>${best.C_A2_1e8.toFixed(4)}</td>` +
+      `<td class="a">${esc(best.A)}</td><td class="l">${esc(best.method)} · ${who}</td></tr>`; });
+  $("#tbl tbody").innerHTML = rows.join("") || `<tr><td colspan="8" class="l note">no sizes yet</td></tr>`;
+  if (s.figure2_time && s.figure2_time !== fig2Time) { fig2Time = s.figure2_time; $("#fig2").src = "/figure2.png?t=" + fig2Time;
+    $("#fig2").style.display = ""; }
   if (s.figure && s.figure_time !== figTime) { figTime = s.figure_time; $("#fig").src = "/figure.png?t=" + figTime;
     $("#fig").style.display = ""; $("#nofig").style.display = "none"; }
 }

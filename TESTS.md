@@ -96,6 +96,21 @@ to 75 (between 18 and 32 of the 50), with a mean difference within plus or minus
 A = 4 mod 5 have C(A)/C(A+2) below 1.5, those with A = 2 mod 5 above 1.5, at every size from 30 digits.
 Time: about 2 minutes a size, under 2 hours (20 to 25 digits finish sooner).
 
+**T5 result (6 Dec, 11:34 to 12:24; stopped by the user after 48 digits, so sizes 20 to 48, every size with its full
+two minutes; log logs/run2_20to75.log). (i) PASS, (ii) PASS, (iii) PASS.**
+- (i) 20 to 25 digits: every combination searched completely (8, 2, 2, 2, 4, 4), same winner as run 1 at all six.
+- (ii) 30 to 48 digits: the winner's A mod 5 is the planned class at all 19 sizes (2 at even sizes, 4 at odd).
+- (iii) C2 to 10^6, 10^7 and 10^8 agree within 0.064% for every winner (pass mark 0.2%).
+- Reported: from 26 to 48 digits (23 sizes) run 2 is higher at 14, the same A at 1 (26), lower at 8. The prediction
+  "18 to 32 of 50" scales to 8 to 15 of 23: inside. Mean difference +0.021 (predicted within plus or minus 0.1),
+  spread 0.185, range -0.329 (42 digits) to +0.388 (46 digits). By class at 5: A = 4 mod 5 sizes mean +0.040 (11),
+  A = 2 mod 5 sizes mean +0.003 (12): no advantage either way, as predicted.
+- The split returns as predicted: from 30 to 48 digits every A = 2 mod 5 winner has C(A)/C(A+2) of 1.79 or more and
+  every A = 4 mod 5 winner 1.32 or less.
+- Run 2 is the new best at 14 sizes (27, 28, 29, 30, 32, 33, 36, 37, 38, 39, 41, 43, 46, 47); those A were given exact
+  values (up to 36 digits), proven ranges and direct counts like the run 1 winners (results/twin_finalists_v2.json,
+  results/twin_verified.json).
+
 ## Where I was wrong
 - T1, first try: the layout test compared the first-pass score with the full product to 3000, but a layout scores only
   the primes it covers (group, filter and scoring primes), and its test layouts gave only 0 to 3 candidates. Not a

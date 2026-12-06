@@ -36,7 +36,11 @@ def build():
                     best[int(D)] = dict(b, found_by=tag, method=rec["method"],
                                         complete=rec.get("complete", False) and rec["method"].startswith("every"))
     ver = json.load(open(VERIFIED, encoding="utf-8")) if os.path.exists(VERIFIED) else {}
-    fin = json.load(open(FINALISTS, encoding="utf-8")) if os.path.exists(FINALISTS) else {}
+    fin = {}
+    for path in (FINALISTS, FINALISTS.replace(".json", "_v2.json")):   # main run, then run 2's new bests
+        if os.path.exists(path):
+            for D, e in json.load(open(path, encoding="utf-8")).items():
+                fin.setdefault(D, {"finalists": []})["finalists"] += e.get("finalists", [])
     for D, b in best.items():
         if b["A"] in ver:
             b["verified"] = ver[b["A"]]

@@ -439,8 +439,9 @@ def _run(D1, D2, minutes, seed=None, v2=False):
 # ------------------------------------------------------------------ direct count ----------
 def count(n_max=100_000):
     d = load()
-    recs = [r for r in d["sizes"].values() if r.get("best")]
-    jobs = [(int(r["best"][0]["A"]), n_max) for r in recs]
+    recs = [r for r in d["sizes"].values() if r.get("best")]       # every run's best A at each size
+    recs += [r for store in d.get("runs", {}).values() for r in store.values() if r.get("best")]
+    jobs = sorted({(int(r["best"][0]["A"]), n_max) for r in recs})
     with Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:
         res = {a: (c, s) for a, c, s in pool.imap_unordered(tm.count_job, jobs)}
     for r in recs:
