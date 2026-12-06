@@ -68,5 +68,37 @@ for D in range(13, 151):
         problems.append((D, str(e)))
 check("configurations 13 to 150 digits", not problems, str(problems[:5]))
 
+# 5. version 2: a chosen combination of forced classes gives exactly those residues, and the layout is still right
+ch = {p: td.best_classes(p)[-1] for p in [2, 3, 5, 7, 11, 13]}
+L = tg.Layout([29], [17, 19, 23], [37, 41], forced=[2, 3, 5, 7, 11, 13], g1_outer=[31], label="c4", choice=ch)
+em, br = L.emulate(), L.brute()
+check("version 2 layout: emulated pairing = direct list", em == br and len(br) > 20, f"({len(br):,} candidates)")
+check("version 2 layout: every candidate has the chosen forced residues",
+      all(a % p == r for a in br for p, r in ch.items()))
+
+# 6. version 2 combinations: every one used once, none repeated, the class at 5 alternating as planned
+bad = []
+for D in range(20, 76):
+    forced = td.config(D)["forced"]
+    lists = {p: td.best_classes(p) for p in forced}
+    total = math.prod(len(v) for v in lists.values())
+    n = min(total, 3000)
+    seen = set()
+    for j in range(n):
+        c, t = td.combo_choice(D, forced, j)
+        if t != total or c is None or set(c) != set(forced) or any(c[p] not in lists[p] for p in forced):
+            bad.append((D, j, "bad choice")); break
+        if c[5] != lists[5][(j + D % 2) % 2]:
+            bad.append((D, j, "class at 5")); break
+        seen.add(tuple(sorted(c.items())))
+    if len(seen) != n:
+        bad.append((D, "repeat"))
+    if total <= 3000 and td.combo_choice(D, forced, total)[0] is not None:
+        bad.append((D, "does not stop"))
+starts = {D: td.combo_choice(D, td.config(D)["forced"], 0)[0] for D in (40, 42)}
+check("version 2 combinations, 20 to 75 digits: no repeats, all used, class at 5 as planned", not bad, str(bad[:4]))
+check("version 2: the first combination differs between sizes (40 vs 42 digits)",
+      {p: v for p, v in starts[40].items() if p in starts[42]} != {p: v for p, v in starts[42].items() if p in starts[40]})
+
 print("CPU CHECKS", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

@@ -8,13 +8,16 @@ Each kept candidate is refined with the product over the odd primes to 10^6, 10^
 C(A) and C(A+2) are recorded too. Pass/fail marks for every run: TESTS.md.
 
   python software/twin_digits.py plan [D1 D2]                 the configuration of each size (processor only)
-  python software/twin_digits.py run D1 D2 [MINUTES] [--seed S|new]
+  python software/twin_digits.py run D1 D2 [MINUTES] [--seed S|new] [--v2]
         sizes D1..D2, MINUTES per size from 20 digits (default 2). Without --seed the results go to "sizes" and
-        sizes already done are skipped; with --seed they go to "runs"/seedS (S = a number, or new for a fresh one)
+        sizes already done are skipped; with --seed they go to "runs"/seedS (S = a number, or new for a fresh one).
+        --v2 (version 2, from 20 digits): the forced classes go through every combination in a per-size order, the
+        class at 5 alternating, with no repeats; results go to "runs"/v2 and each finalist records its forced residues
   python software/twin_digits.py count [N]                    direct count of twin values, n < N (default 100,000)
 Results: results/twin_digits.json; every run also gets a line in results/runs_ledger.txt.
 """
 import datetime
+import functools
 import itertools
 import json
 import math
@@ -200,12 +203,44 @@ def plan(D1=2, D2=150):
                   f" a seed; {len(c['masks'])} filters to {c['masks'][-1]}; share {c['share_with_D_digits']:.2f}")
 
 
+@functools.lru_cache(maxsize=None)
+def best_classes(p):
+    t = tm.best_table(p)
+    return tuple(a for a in range(p) if t[a])
+
+
+@functools.lru_cache(maxsize=None)
+def _start(D, t_o):
+    return random.Random(f"v2-{D}").randrange(t_o)
+
+
+def combo_choice(D, forced, j):
+    """Version 2: the j-th combination of best classes at the forced primes for size D, or None once all are used.
+    The class at 5 alternates with j (A = 2 mod 5 first at even D, 4 mod 5 first at odd D); the other forced
+    classes run through every combination from a starting point that depends on D. No combination repeats."""
+    lists = {p: best_classes(p) for p in forced}
+    n5 = len(lists[5])
+    others = [p for p in forced if p != 5 and len(lists[p]) > 1]
+    t_o = math.prod(len(lists[p]) for p in others)
+    total = n5 * t_o
+    if j >= total:
+        return None, total
+    ch = {p: lists[p][0] for p in forced if len(lists[p]) == 1}
+    ch[5] = lists[5][(j + D % 2) % n5]
+    k = (j // n5 + _start(D, t_o)) % t_o
+    for p in others:
+        k, i = divmod(k, len(lists[p]))
+        ch[p] = lists[p][i]
+    return ch, total
+
+
 # ------------------------------------------------------------------ the card ----------
-def build(D, minutes, seed=0):
+def build(D, minutes, seed=0, choice=None):
     import twin_gpu as tg
     c = config(D, minutes)
     s = tg.Search(c["g1"], c["g2"], c["masks"], forced=c["forced"], g1_outer=c["outer"], seed=seed,
-                  label=f"digits{D}")
+                  label=f"digits{D}", choice=choice)
+    s.forced_primes = list(c["forced"])
     s.cfg = {k: v for k, v in c.items() if k not in ("forced",)}
     return s
 
@@ -300,7 +335,7 @@ def digits_filter(s, kept, D, limit=20000):
     return out
 
 
-def run_size(D, minutes, d, store, seed0=0):
+def run_size(D, minutes, d, store, seed0=0, v2=False):
     import twin_gpu as tg
     t0 = time.perf_counter()
     if D <= 12:
@@ -320,24 +355,37 @@ def run_size(D, minutes, d, store, seed0=0):
     else:
         end = time.perf_counter() + minutes * 60
         best, seeds, pdone, surv, card = [], 0, 0, 0, 0.0
+        forced = config(D, minutes)["forced"]
+        total, all_done = None, False
         while True:
             left = (end - time.perf_counter()) / 60
             if (seeds and left <= 0.05) or stop_requested():
                 break
-            s = build(D, max(left, 0.05), seed=seed0 + seeds)
+            choice = None
+            if v2:
+                choice, total = combo_choice(D, forced, seeds)
+                if choice is None:
+                    all_done = True                       # every combination searched completely
+                    break
+            s = build(D, max(left, 0.05), seed=seed0 + seeds, choice=choice)
             kept = s.run(keep_top=300, progress=False, cap=1 << 25, minutes=max(left, 0.05), stop=stop_requested)
             cands = digits_filter(s, kept, D)
             for b in (refine(s, cands) if cands else []):
                 b["seed"] = seed0 + seeds
+                b["forced_residues"] = {str(p): int(b["A"]) % p for p in forced}
                 best.append(b)
             seeds += 1
             pdone, surv, card = pdone + s.done_pairs, surv + s.survivors, card + s.sieve_s
             if not s.complete:
                 break
         best.sort(key=lambda b: -b["C2_1e8"])
-        best = best[:5]
+        seen = set()                                   # seeds can repeat a combination (few at 20-27 digits),
+        best = [b for b in best if not (b["A"] in seen or seen.add(b["A"]))][:5]   # so keep 5 different A
         rec = {"method": "forced", "config": s.cfg, "seeds": seeds, "first_seed": seed0, "pairings_done": pdone,
-               "last_seed_complete": s.complete, "survivors": surv, "card_seconds": round(card, 1)}
+               "last_seed_complete": s.complete, "survivors": surv, "card_seconds": round(card, 1),
+               "version": 2 if v2 else 1}
+        if v2:
+            rec.update(combinations=total, every_combination_complete=all_done)
     rec.update(best=best, total_seconds=round(time.perf_counter() - t0, 1))
     store[str(D)] = rec
     save(d)
@@ -348,30 +396,34 @@ def run_size(D, minutes, d, store, seed0=0):
     return rec
 
 
-def run(D1, D2, minutes, seed=None):
+def run(D1, D2, minutes, seed=None, v2=False):
     if os.path.exists(STOP_FILE):
         os.remove(STOP_FILE)
     os.makedirs(_paths.RESULTS, exist_ok=True)
     with open(LOCK_FILE, "w") as f:
         f.write(str(os.getpid()))
     try:
-        _run(D1, D2, minutes, seed)
+        _run(D1, D2, minutes, seed, v2)
     finally:
         if os.path.exists(LOCK_FILE):
             os.remove(LOCK_FILE)
 
 
-def _run(D1, D2, minutes, seed=None):
+def _run(D1, D2, minutes, seed=None, v2=False):
     d = load()
-    if seed is None:
+    ver = 2 if v2 else 1
+    if v2:
+        tag = "v2" if seed is None else f"v2seed{seed}"
+        store = d.setdefault("runs", {}).setdefault(tag, {})
+    elif seed is None:
         store, tag = d["sizes"], "main"
     else:
         tag = f"seed{seed}"
         store = d.setdefault("runs", {}).setdefault(tag, {})
-    d.setdefault("run_settings", {})[tag] = dict(minutes=minutes, seed=seed or 0, sizes=[D1, D2], version=1)
+    d.setdefault("run_settings", {})[tag] = dict(minutes=minutes, seed=seed or 0, sizes=[D1, D2], version=ver)
     save(d)
-    ledger(f"version 1  run {tag}  sizes {D1}-{D2}  minutes={minutes}  first seed {seed or 0}")
-    print(f"version 1, run {tag}: sizes {D1} to {D2}, {minutes} min a size from 20 digits", flush=True)
+    ledger(f"version {ver}  run {tag}  sizes {D1}-{D2}  minutes={minutes}  first seed {seed or 0}")
+    print(f"version {ver}, run {tag}: sizes {D1} to {D2}, {minutes} min a size from 20 digits", flush=True)
     for D in range(D1, D2 + 1):
         if stop_requested():
             print("stopped (Stop pressed)", flush=True)
@@ -379,7 +431,7 @@ def _run(D1, D2, minutes, seed=None):
             break
         if str(D) in store:
             continue
-        run_size(D, minutes, d, store, seed0=seed or 0)
+        run_size(D, minutes, d, store, seed0=seed or 0, v2=v2)
     else:
         ledger(f"run {tag}: finished sizes {D1}-{D2}")
 
@@ -406,13 +458,15 @@ if __name__ == "__main__":
     if a[:1] == ["plan"]:
         plan(*(int(x) for x in a[1:3])) if len(a) >= 3 else plan()
     elif a[:1] == ["run"] and len(a) >= 3:
-        sd = None
+        sd, v2 = None, "--v2" in a
+        if v2:
+            a.remove("--v2")
         if "--seed" in a:
             i = a.index("--seed")
             sd = a[i + 1]
             del a[i:i + 2]
             sd = new_seed() if sd == "new" else int(sd)
-        run(int(a[1]), int(a[2]), float(a[3]) if len(a) > 3 else 2.0, seed=sd)
+        run(int(a[1]), int(a[2]), float(a[3]) if len(a) > 3 else 2.0, seed=sd, v2=v2)
     elif a[:1] == ["count"]:
         count(int(a[1]) if len(a) > 1 else 100_000)
     else:

@@ -1,0 +1,1502 @@
+{
+ "5": {
+  "digits": 1,
+  "C2_low": 0.8761212130273998,
+  "C2_high": 0.8763517256984518,
+  "C2_estimate_1e8": 0.8762330394807996,
+  "estimate_inside": true,
+  "half_width_percent": 0.0132,
+  "R_to_1e8": 0.8297911502198749,
+  "single_A": [
+   0.942157132983065,
+   0.9422777107395384
+  ],
+  "single_A2": [
+   1.1206553745211163,
+   1.1208067281043865
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "41": {
+  "digits": 2,
+  "C2_low": 2.06985837523531,
+  "C2_high": 2.0705695510029387,
+  "C2_estimate_1e8": 2.070219017017303,
+  "estimate_inside": true,
+  "half_width_percent": 0.0172,
+  "R_to_1e8": 0.9927670730012319,
+  "single_A": [
+   3.3194858008690895,
+   3.320054332674054
+  ],
+  "single_A2": [
+   0.6280908589848402,
+   0.6281990389161812
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "809": {
+  "digits": 3,
+  "C2_low": 3.7448518849913466,
+  "C2_high": 3.7465860103517845,
+  "C2_estimate_1e8": 3.7457856186319733,
+  "estimate_inside": true,
+  "half_width_percent": 0.0231,
+  "R_to_1e8": 0.9855260627663588,
+  "single_A": [
+   2.3484994961220718,
+   2.349043074866917
+  ],
+  "single_A2": [
+   1.6179909263658308,
+   1.6183655036342621
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "9167": {
+  "digits": 4,
+  "C2_low": 4.830249382575766,
+  "C2_high": 4.832958479231268,
+  "C2_estimate_1e8": 4.831491891954624,
+  "estimate_inside": true,
+  "half_width_percent": 0.028,
+  "R_to_1e8": 0.9959616167700757,
+  "single_A": [
+   2.73956188562072,
+   2.7403299595884834
+  ],
+  "single_A2": [
+   1.7702958791870247,
+   1.7707922138382615
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "46127": {
+  "digits": 5,
+  "C2_low": 5.188278699405015,
+  "C2_high": 5.191526436982229,
+  "C2_estimate_1e8": 5.189771505053331,
+  "estimate_inside": true,
+  "half_width_percent": 0.0313,
+  "R_to_1e8": 0.9874783457849328,
+  "single_A": [
+   3.091896845095785,
+   3.0928643415274193
+  ],
+  "single_A2": [
+   1.6993026779807672,
+   1.69983441430597
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "388469": {
+  "digits": 6,
+  "C2_low": 5.614816079844948,
+  "C2_high": 5.618813019726841,
+  "C2_estimate_1e8": 5.616668041657463,
+  "estimate_inside": true,
+  "half_width_percent": 0.0356,
+  "R_to_1e8": 0.9984598029492291,
+  "single_A": [
+   2.591577378244287,
+   2.5924995640060975
+  ],
+  "single_A2": [
+   2.1699053524102827,
+   2.1706774908077406
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "7685759": {
+  "digits": 7,
+  "C2_low": 7.074253489787689,
+  "C2_high": 7.080140487609176,
+  "C2_estimate_1e8": 7.077485808259866,
+  "estimate_inside": true,
+  "half_width_percent": 0.0416,
+  "R_to_1e8": 0.9960584649133812,
+  "single_A": [
+   2.7177214976118442,
+   2.718852000754183
+  ],
+  "single_A2": [
+   2.613309571218753,
+   2.614396641664344
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "57616367": {
+  "digits": 8,
+  "C2_low": 7.097254867781488,
+  "C2_high": 7.103737350578753,
+  "C2_estimate_1e8": 7.100493841357154,
+  "estimate_inside": true,
+  "half_width_percent": 0.0456,
+  "R_to_1e8": 0.9989324718296912,
+  "single_A": [
+   3.5677192537527818,
+   3.56934813236848
+  ],
+  "single_A2": [
+   1.9914234652417973,
+   1.9923326699385762
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "696774887": {
+  "digits": 9,
+  "C2_low": 7.403743554070874,
+  "C2_high": 7.41125000737178,
+  "C2_estimate_1e8": 7.407312554845668,
+  "estimate_inside": true,
+  "half_width_percent": 0.0507,
+  "R_to_1e8": 0.9979627738134094,
+  "single_A": [
+   4.10493132872953,
+   4.107011637728238
+  ],
+  "single_A2": [
+   1.8073037577393214,
+   1.8082196683770315
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "6569261507": {
+  "digits": 10,
+  "C2_low": 8.278713727384305,
+  "C2_high": 8.287856225341013,
+  "C2_estimate_1e8": 8.283228228009719,
+  "estimate_inside": true,
+  "half_width_percent": 0.0552,
+  "R_to_1e8": 0.9994203936420857,
+  "single_A": [
+   4.18661149055286,
+   4.18892246498138
+  ],
+  "single_A2": [
+   1.9785727283644299,
+   1.9796648839156645
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "61864771049": {
+  "digits": 11,
+  "C2_low": 8.808793320456006,
+  "C2_high": 8.81931776089772,
+  "C2_estimate_1e8": 8.814243081341466,
+  "estimate_inside": true,
+  "half_width_percent": 0.0597,
+  "R_to_1e8": 0.999337005273473,
+  "single_A": [
+   3.169743511011713,
+   3.171636416222546
+  ],
+  "single_A2": [
+   2.7808678489802077,
+   2.782528525695435
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "767570509787": {
+  "digits": 12,
+  "C2_low": 9.197146628712813,
+  "C2_high": 9.209069080338436,
+  "C2_estimate_1e8": 9.203063431705464,
+  "estimate_inside": true,
+  "half_width_percent": 0.0648,
+  "R_to_1e8": 0.9985582252936869,
+  "single_A": [
+   4.358984971595887,
+   4.361809268754437
+  ],
+  "single_A2": [
+   2.1129750408581542,
+   2.114344091094131
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "7587518172119": {
+  "digits": 13,
+  "C2_low": 9.49973911505229,
+  "C2_high": 9.512931599428283,
+  "C2_estimate_1e8": 9.506548543259099,
+  "estimate_inside": true,
+  "half_width_percent": 0.0694,
+  "R_to_1e8": 0.998669299238406,
+  "single_A": [
+   3.0996151548685518,
+   3.10176658049173
+  ],
+  "single_A2": [
+   3.0688963854180358,
+   3.0710264893143524
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "16459125021497": {
+  "digits": 14,
+  "C2_low": 9.9866630392591,
+  "C2_high": 10.000843642705211,
+  "C2_estimate_1e8": 9.994295547436215,
+  "estimate_inside": true,
+  "half_width_percent": 0.0709,
+  "R_to_1e8": 0.9986905726366859,
+  "single_A": [
+   4.533952094948708,
+   4.537169841626683
+  ],
+  "single_A2": [
+   2.2055278232478615,
+   2.2070930867702407
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "344183445805007": {
+  "digits": 15,
+  "C2_low": 9.998824519939616,
+  "C2_high": 10.014248605587742,
+  "C2_estimate_1e8": 10.006592599920657,
+  "estimate_inside": true,
+  "half_width_percent": 0.0771,
+  "R_to_1e8": 0.9991058508374431,
+  "single_A": [
+   4.470824620626894,
+   4.474271504394185
+  ],
+  "single_A2": [
+   2.238462545806104,
+   2.240188339338069
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "1124438197794797": {
+  "digits": 16,
+  "C2_low": 10.618348447785403,
+  "C2_high": 10.63523530895294,
+  "C2_estimate_1e8": 10.6266993752396,
+  "estimate_inside": true,
+  "half_width_percent": 0.0795,
+  "R_to_1e8": 0.9992415622604893,
+  "single_A": [
+   4.585325880157374,
+   4.588970447114797
+  ],
+  "single_A2": [
+   2.3174816197666788,
+   2.3193236299436197
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "39984128740714967": {
+  "digits": 17,
+  "C2_low": 10.915517429017378,
+  "C2_high": 10.934449564801971,
+  "C2_estimate_1e8": 10.925200339980801,
+  "estimate_inside": true,
+  "half_width_percent": 0.0866,
+  "R_to_1e8": 0.9991928475157792,
+  "single_A": [
+   4.396597435808622,
+   4.400408456118022
+  ],
+  "single_A2": [
+   2.484725003572093,
+   2.486878791265904
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "310636498693172537": {
+  "digits": 18,
+  "C2_low": 11.175004848062953,
+  "C2_high": 11.195311446373776,
+  "C2_estimate_1e8": 11.18553368912218,
+  "estimate_inside": true,
+  "half_width_percent": 0.0908,
+  "R_to_1e8": 0.9992427738856768,
+  "single_A": [
+   4.651237721483192,
+   4.65546167249473
+  ],
+  "single_A2": [
+   2.404408137126204,
+   2.406591663918665
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "4191279680562035219": {
+  "digits": 19,
+  "C2_low": 11.627927025617089,
+  "C2_high": 11.6502776117961,
+  "C2_estimate_1e8": 11.63898570041604,
+  "estimate_inside": true,
+  "half_width_percent": 0.096,
+  "R_to_1e8": 0.998803443131126,
+  "single_A": [
+   3.692996192193039,
+   3.6965436368312705
+  ],
+  "single_A2": [
+   3.1524153142869995,
+   3.1554434838875496
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "79460340723241278959": {
+  "digits": 20,
+  "C2_low": 11.863126372389765,
+  "C2_high": 11.887337677610585,
+  "C2_estimate_1e8": 11.874211276884296,
+  "estimate_inside": true,
+  "half_width_percent": 0.1019,
+  "R_to_1e8": 0.9994517044787904,
+  "single_A": [
+   3.793111091039177,
+   3.796979679563434
+  ],
+  "single_A2": [
+   3.1292611126824066,
+   3.1324526415723786
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "368107233220379795027": {
+  "digits": 21,
+  "C2_low": 12.213035299503114,
+  "C2_high": 12.238716441173649,
+  "C2_estimate_1e8": 12.225954176787777,
+  "estimate_inside": true,
+  "half_width_percent": 0.105,
+  "R_to_1e8": 0.9993042117287633,
+  "single_A": [
+   4.90955738521542,
+   4.914716374087859
+  ],
+  "single_A2": [
+   2.4893363199723435,
+   2.4919521277462104
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "2925275318552841898529": {
+  "digits": 22,
+  "C2_low": 12.192707277225704,
+  "C2_high": 12.21936576780237,
+  "C2_estimate_1e8": 12.206009161990186,
+  "estimate_inside": true,
+  "half_width_percent": 0.1092,
+  "R_to_1e8": 0.9993304340312247,
+  "single_A": [
+   3.7604765587998954,
+   3.764585227809815
+  ],
+  "single_A2": [
+   3.244502920901892,
+   3.248047840912763
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "13508777975490793714877": {
+  "digits": 23,
+  "C2_low": 12.695315408099521,
+  "C2_high": 12.723856861758195,
+  "C2_estimate_1e8": 12.710532918943873,
+  "estimate_inside": true,
+  "half_width_percent": 0.1123,
+  "R_to_1e8": 0.9994306786080867,
+  "single_A": [
+   4.852072873175503,
+   4.857523875273431
+  ],
+  "single_A2": [
+   2.617963127744422,
+   2.620904246494004
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "742820126558825139984317": {
+  "digits": 24,
+  "C2_low": 12.870986169831767,
+  "C2_high": 12.902004716612804,
+  "C2_estimate_1e8": 12.886184407830504,
+  "estimate_inside": true,
+  "half_width_percent": 0.1204,
+  "R_to_1e8": 0.9996333755782316,
+  "single_A": [
+   4.729762042276538,
+   4.7354577601730945
+  ],
+  "single_A2": [
+   2.7222738156929007,
+   2.7255520575056553
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "5634805804355721122390069": {
+  "digits": 25,
+  "C2_low": 13.271182757826411,
+  "C2_high": 13.30425150574188,
+  "C2_estimate_1e8": 13.287447797413735,
+  "estimate_inside": true,
+  "half_width_percent": 0.1244,
+  "R_to_1e8": 0.9994849817076137,
+  "single_A": [
+   4.063539795464626,
+   4.068599249143416
+  ],
+  "single_A2": [
+   3.2675998055543842,
+   3.2716682460494115
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "15452268224926480134869567": {
+  "digits": 26,
+  "C2_low": 13.180950536084167,
+  "C2_high": 13.214331350526841,
+  "C2_estimate_1e8": 13.197626946291455,
+  "estimate_inside": true,
+  "half_width_percent": 0.1265,
+  "R_to_1e8": 0.9995047621898708,
+  "single_A": [
+   4.716885562975253,
+   4.722854434750956
+  ],
+  "single_A2": [
+   2.7958028573809828,
+   2.799340740279148
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "357771448035870871510108409": {
+  "digits": 27,
+  "C2_low": 13.394683448260375,
+  "C2_high": 13.430305125086798,
+  "C2_estimate_1e8": 13.411719099319695,
+  "estimate_inside": true,
+  "half_width_percent": 0.1328,
+  "R_to_1e8": 0.9996328181944555,
+  "single_A": [
+   4.032209332529718,
+   4.0375672786972885
+  ],
+  "single_A2": [
+   3.3231420057388097,
+   3.3275577526670004
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "5622695604815989247173624079": {
+  "digits": 28,
+  "C2_low": 13.27510156008439,
+  "C2_high": 13.31188209764302,
+  "C2_estimate_1e8": 13.29396978906064,
+  "estimate_inside": true,
+  "half_width_percent": 0.1383,
+  "R_to_1e8": 0.9995633390161592,
+  "single_A": [
+   4.1343954499879665,
+   4.140118847074983
+  ],
+  "single_A2": [
+   3.2122958812231315,
+   3.216742781649476
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "23902457621585752948903393037": {
+  "digits": 29,
+  "C2_low": 13.743797467494627,
+  "C2_high": 13.782679932689124,
+  "C2_estimate_1e8": 13.763167572082917,
+  "estimate_inside": true,
+  "half_width_percent": 0.1413,
+  "R_to_1e8": 0.9995338459160553,
+  "single_A": [
+   5.213675622969455,
+   5.221045267249435
+  ],
+  "single_A2": [
+   2.6373347451191966,
+   2.6410626753404656
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "353272255129221089340280320527": {
+  "digits": 30,
+  "C2_low": 13.547826692765305,
+  "C2_high": 13.587628600019064,
+  "C2_estimate_1e8": 13.567696327941048,
+  "estimate_inside": true,
+  "half_width_percent": 0.1467,
+  "R_to_1e8": 0.9996217092776708,
+  "single_A": [
+   5.232396555210308,
+   5.240076867392335
+  ],
+  "single_A2": [
+   2.5902001471090688,
+   2.5940021421478274
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "3099715231599780274596395929457": {
+  "digits": 31,
+  "C2_low": 13.673529725211027,
+  "C2_high": 13.714900590930284,
+  "C2_estimate_1e8": 13.694162876533573,
+  "estimate_inside": true,
+  "half_width_percent": 0.1511,
+  "R_to_1e8": 0.9996349975375212,
+  "single_A": [
+   5.06231187997304,
+   5.069964277955632
+  ],
+  "single_A2": [
+   2.7020308957290533,
+   2.706115396302236
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "25593574800108810913645624225637": {
+  "digits": 32,
+  "C2_low": 13.555654692391453,
+  "C2_high": 13.597825036881584,
+  "C2_estimate_1e8": 13.576584699277031,
+  "estimate_inside": true,
+  "half_width_percent": 0.1553,
+  "R_to_1e8": 0.9993791475491135,
+  "single_A": [
+   5.121288524943928,
+   5.129248130277753
+  ],
+  "single_A2": [
+   2.648567171005337,
+   2.652683625151329
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "890071056505249121612676099842117": {
+  "digits": 33,
+  "C2_low": 13.764026545041883,
+  "C2_high": 13.808818832882736,
+  "C2_estimate_1e8": 13.78692438109065,
+  "estimate_inside": true,
+  "half_width_percent": 0.1625,
+  "R_to_1e8": 0.9994973710812325,
+  "single_A": [
+   5.035977320306163,
+   5.044164831823464
+  ],
+  "single_A2": [
+   2.7345136871202707,
+   2.7389594701100464
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "3264716109681080199015743436162407": {
+  "digits": 34,
+  "C2_low": 13.796469441524875,
+  "C2_high": 13.842091857095257,
+  "C2_estimate_1e8": 13.819432374905453,
+  "estimate_inside": true,
+  "half_width_percent": 0.1651,
+  "R_to_1e8": 0.999523539660485,
+  "single_A": [
+   5.315155919764822,
+   5.32393666050517
+  ],
+  "single_A2": [
+   2.596922262309311,
+   2.6012124282898386
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "51862444578647080321997614286464547": {
+  "digits": 35,
+  "C2_low": 13.900706801724995,
+  "C2_high": 13.948227424225832,
+  "C2_estimate_1e8": 13.924631629511866,
+  "estimate_inside": true,
+  "half_width_percent": 0.1706,
+  "R_to_1e8": 0.9995973258366265,
+  "single_A": [
+   5.182721140424433,
+   5.19157221548393
+  ],
+  "single_A2": [
+   2.683205758248042,
+   2.687788149413387
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "317145033455482991265499533492710567": {
+  "digits": 36,
+  "C2_low": 13.654999753414668,
+  "C2_high": 13.702679740626628,
+  "C2_estimate_1e8": 13.679016826920106,
+  "estimate_inside": true,
+  "half_width_percent": 0.1743,
+  "R_to_1e8": 0.999593236619715,
+  "single_A": [
+   5.051507698386336,
+   5.060319213781606
+  ],
+  "single_A2": [
+   2.704253436036706,
+   2.708970556589043
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "3999095434215283192696129139027641337": {
+  "digits": 37,
+  "C2_low": 13.991943972866908,
+  "C2_high": 14.04223386024031,
+  "C2_estimate_1e8": 14.016901828982032,
+  "estimate_inside": true,
+  "half_width_percent": 0.1794,
+  "R_to_1e8": 0.999405814131678,
+  "single_A": [
+   5.066724176334363,
+   5.075821300113663
+  ],
+  "single_A2": [
+   2.7631785240136177,
+   2.7681397131730097
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "11304112739393419073937974275466294747": {
+  "digits": 38,
+  "C2_low": 13.934065548459333,
+  "C2_high": 13.984732684569035,
+  "C2_estimate_1e8": 13.95927952587442,
+  "estimate_inside": true,
+  "half_width_percent": 0.1815,
+  "R_to_1e8": 0.9996593803747456,
+  "single_A": [
+   5.151054524885527,
+   5.160411046221268
+  ],
+  "single_A2": [
+   2.7060117518558786,
+   2.7109270282461178
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "887300476989745063661391623563994327057": {
+  "digits": 39,
+  "C2_low": 14.053240092065339,
+  "C2_high": 14.106819342740941,
+  "C2_estimate_1e8": 14.07948269618121,
+  "estimate_inside": true,
+  "half_width_percent": 0.1903,
+  "R_to_1e8": 0.9994595924496772,
+  "single_A": [
+   5.105629327924016,
+   5.115352777970681
+  ],
+  "single_A2": [
+   2.753987505827926,
+   2.7592323558203846
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "1373395119225718146556904785904541726017": {
+  "digits": 40,
+  "C2_low": 14.27091034192413,
+  "C2_high": 14.32557154163507,
+  "C2_estimate_1e8": 14.298902658190283,
+  "estimate_inside": true,
+  "half_width_percent": 0.1911,
+  "R_to_1e8": 0.9996635296243241,
+  "single_A": [
+   5.332549359913811,
+   5.342751972976852
+  ],
+  "single_A2": [
+   2.6770899708448512,
+   2.6822119699608455
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "43558177792519688979255288081676925285477": {
+  "digits": 41,
+  "C2_low": 14.09374830581706,
+  "C2_high": 14.149700862580273,
+  "C2_estimate_1e8": 14.12130695673067,
+  "estimate_inside": true,
+  "half_width_percent": 0.1981,
+  "R_to_1e8": 0.9996457382126999,
+  "single_A": [
+   5.202339049057053,
+   5.212655402110106
+  ],
+  "single_A2": [
+   2.710077817628291,
+   2.7154519617016137
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "102079604550284700686123249870365889899787": {
+  "digits": 42,
+  "C2_low": 14.485390660984171,
+  "C2_high": 14.543396910965997,
+  "C2_estimate_1e8": 14.515105471250664,
+  "estimate_inside": true,
+  "half_width_percent": 0.1998,
+  "R_to_1e8": 0.9997087157125969,
+  "single_A": [
+   5.302596376150747,
+   5.3132026683049105
+  ],
+  "single_A2": [
+   2.7325504250566386,
+   2.738016092453932
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "1045391322374565884706720249410076736670927": {
+  "digits": 43,
+  "C2_low": 14.299184271846215,
+  "C2_high": 14.357790133507066,
+  "C2_estimate_1e8": 14.328778296479976,
+  "estimate_inside": true,
+  "half_width_percent": 0.2045,
+  "R_to_1e8": 0.999643149179447,
+  "single_A": [
+   5.114620370667644,
+   5.125090777941463
+  ],
+  "single_A2": [
+   2.7967451047355247,
+   2.802470468137974
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "10845951984293113393395948140395414089076697": {
+  "digits": 44,
+  "C2_low": 14.47557438996358,
+  "C2_high": 14.536272801131643,
+  "C2_estimate_1e8": 14.506218753937919,
+  "estimate_inside": true,
+  "half_width_percent": 0.2092,
+  "R_to_1e8": 0.999613030762194,
+  "single_A": [
+   5.170547552007187,
+   5.181376550947721
+  ],
+  "single_A2": [
+   2.800705097253432,
+   2.806570787922718
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "299967652740030274695914040701165967993071567": {
+  "digits": 45,
+  "C2_low": 14.575736171327799,
+  "C2_high": 14.63881188033325,
+  "C2_estimate_1e8": 14.607169700019819,
+  "estimate_inside": true,
+  "half_width_percent": 0.2159,
+  "R_to_1e8": 0.9997309420627166,
+  "single_A": [
+   5.29548685329865,
+   5.3069323177457415
+  ],
+  "single_A2": [
+   2.7532236557608845,
+   2.759174368951169
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "1987918154954423315118192781674918716109419507": {
+  "digits": 46,
+  "C2_low": 14.352306940358098,
+  "C2_high": 14.41551377171055,
+  "C2_estimate_1e8": 14.383556970268772,
+  "estimate_inside": true,
+  "half_width_percent": 0.2197,
+  "R_to_1e8": 0.9996077032871548,
+  "single_A": [
+   5.330108453483801,
+   5.34183218984302
+  ],
+  "single_A2": [
+   2.693742605058016,
+   2.6996675742020586
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "83913424960491017865401959547933974761786561287": {
+  "digits": 47,
+  "C2_low": 14.47682660230185,
+  "C2_high": 14.542773899376613,
+  "C2_estimate_1e8": 14.509340062588365,
+  "estimate_inside": true,
+  "half_width_percent": 0.2273,
+  "R_to_1e8": 0.9997205173000094,
+  "single_A": [
+   5.140882517248768,
+   5.152578393854928
+  ],
+  "single_A2": [
+   2.8168071204612537,
+   2.823215558777774
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "114066191581042472695833188822252786673189812027": {
+  "digits": 48,
+  "C2_low": 14.715000063995229,
+  "C2_high": 14.782215107411565,
+  "C2_estimate_1e8": 14.749270109422111,
+  "estimate_inside": true,
+  "half_width_percent": 0.2279,
+  "R_to_1e8": 0.9995926321122326,
+  "single_A": [
+   5.219249788269437,
+   5.231156297071223
+  ],
+  "single_A2": [
+   2.8205198560441995,
+   2.8269542184246093
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "1528641930053980719251652970272822737703929800787": {
+  "digits": 49,
+  "C2_low": 14.619521448010888,
+  "C2_high": 14.687835655943857,
+  "C2_estimate_1e8": 14.653719809881748,
+  "estimate_inside": true,
+  "half_width_percent": 0.2331,
+  "R_to_1e8": 0.9995778355396414,
+  "single_A": [
+   5.21062105870963,
+   5.222780853756183
+  ],
+  "single_A2": [
+   2.806900840325813,
+   2.8134511802084856
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "41337499043627760512217139656702302067517604357807": {
+  "digits": 50,
+  "C2_low": 14.589899888723842,
+  "C2_high": 14.660022541032285,
+  "C2_estimate_1e8": 14.624954472151648,
+  "estimate_inside": true,
+  "half_width_percent": 0.2397,
+  "R_to_1e8": 0.9996068029710171,
+  "single_A": [
+   5.240238397047204,
+   5.252816108984056
+  ],
+  "single_A2": [
+   2.785300681847294,
+   2.791986009303681
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "469911457358738379446779934803642128429824800801877": {
+  "digits": 51,
+  "C2_low": 15.146973026848999,
+  "C2_high": 15.22126326907718,
+  "C2_estimate_1e8": 15.183474122264132,
+  "estimate_inside": true,
+  "half_width_percent": 0.2446,
+  "R_to_1e8": 0.9996250821781832,
+  "single_A": [
+   5.31565968717973,
+   5.3286792714213105
+  ],
+  "single_A2": [
+   2.8505690123597054,
+   2.857550878313684
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "3727825498575661290229565345063882044723038426785507": {
+  "digits": 52,
+  "C2_low": 14.699874616213759,
+  "C2_high": 14.773204269274686,
+  "C2_estimate_1e8": 14.736271318633786,
+  "estimate_inside": true,
+  "half_width_percent": 0.2488,
+  "R_to_1e8": 0.9997285336625338,
+  "single_A": [
+   5.307234809703089,
+   5.320455658349239
+  ],
+  "single_A2": [
+   2.770532581153928,
+   2.77743425278483
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "71866993256409262493605726065485115105809190088513727": {
+  "digits": 53,
+  "C2_low": 14.83243905869184,
+  "C2_high": 14.908206653609723,
+  "C2_estimate_1e8": 14.87048749423167,
+  "estimate_inside": true,
+  "half_width_percent": 0.2548,
+  "R_to_1e8": 0.9995012596272067,
+  "single_A": [
+   5.196622462400256,
+   5.209878211404047
+  ],
+  "single_A2": [
+   2.8556704158389157,
+   2.862954772273081
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "493359619084487806998468307528018159630168080920779727": {
+  "digits": 54,
+  "C2_low": 14.918789651372807,
+  "C2_high": 14.996161863573446,
+  "C2_estimate_1e8": 14.956547464647368,
+  "estimate_inside": true,
+  "half_width_percent": 0.2586,
+  "R_to_1e8": 0.9997053591681395,
+  "single_A": [
+   5.428836746879879,
+   5.442895992273399
+  ],
+  "single_A2": [
+   2.7488738515174704,
+   2.755992704751826
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "5969027265674988892446148382154456230544245730363539387": {
+  "digits": 55,
+  "C2_low": 15.031596654846098,
+  "C2_high": 15.111071211230241,
+  "C2_estimate_1e8": 15.070682499789683,
+  "estimate_inside": true,
+  "half_width_percent": 0.2637,
+  "R_to_1e8": 0.9996503645752196,
+  "single_A": [
+   5.273168358430834,
+   5.287089908865285
+  ],
+  "single_A2": [
+   2.8515787476249175,
+   2.859107124239216
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "52112711067915458820824094126734175970252010910321931037": {
+  "digits": 56,
+  "C2_low": 14.968597760768626,
+  "C2_high": 15.049052557793784,
+  "C2_estimate_1e8": 15.009577403626112,
+  "estimate_inside": true,
+  "half_width_percent": 0.268,
+  "R_to_1e8": 0.999645634193611,
+  "single_A": [
+   5.226256558957323,
+   5.240282922754012
+  ],
+  "single_A2": [
+   2.8651300563049893,
+   2.872819567151081
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "948629939233016448717907498220579794913899640729726234927": {
+  "digits": 57,
+  "C2_low": 15.08566966826714,
+  "C2_high": 15.1685263357163,
+  "C2_estimate_1e8": 15.126763013701579,
+  "estimate_inside": true,
+  "half_width_percent": 0.2739,
+  "R_to_1e8": 0.999641341928374,
+  "single_A": [
+   5.419212572559774,
+   5.434074323641648
+  ],
+  "single_A2": [
+   2.7847372213590766,
+   2.7923741373977333
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "6804764236971561058716578560949551936590885087611667874667": {
+  "digits": 58,
+  "C2_low": 15.272962422090949,
+  "C2_high": 15.35806655253793,
+  "C2_estimate_1e8": 15.315565019840488,
+  "estimate_inside": true,
+  "half_width_percent": 0.2778,
+  "R_to_1e8": 0.9997459935368811,
+  "single_A": [
+   5.429392718612034,
+   5.444498422534942
+  ],
+  "single_A2": [
+   2.8137297105772086,
+   2.821558093995002
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "19497272214181418473957354822226754463761553347553062205277": {
+  "digits": 59,
+  "C2_low": 15.260137195356666,
+  "C2_high": 15.345820476103523,
+  "C2_estimate_1e8": 15.303577461572194,
+  "estimate_inside": true,
+  "half_width_percent": 0.28,
+  "R_to_1e8": 0.9996427446528061,
+  "single_A": [
+   5.297019065899655,
+   5.311869083258836
+  ],
+  "single_A2": [
+   2.8819212245036403,
+   2.890000595123085
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "599677607683233036713176262371554696038225589029819596775507": {
+  "digits": 60,
+  "C2_low": 15.673417755675038,
+  "C2_high": 15.763596677110327,
+  "C2_estimate_1e8": 15.718512070675898,
+  "estimate_inside": true,
+  "half_width_percent": 0.2869,
+  "R_to_1e8": 0.9997516371097603,
+  "single_A": [
+   5.3562761149939675,
+   5.371662873939288
+  ],
+  "single_A2": [
+   2.9269051604770113,
+   2.935313163200023
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "4937261269582527922627805756928775925312507693085382546576097": {
+  "digits": 61,
+  "C2_low": 15.166544337909423,
+  "C2_high": 15.25510217549912,
+  "C2_estimate_1e8": 15.210477113314864,
+  "estimate_inside": true,
+  "half_width_percent": 0.2911,
+  "R_to_1e8": 0.9996783536179434,
+  "single_A": [
+   5.258384428790298,
+   5.273713872189458
+  ],
+  "single_A2": [
+   2.8851874821305734,
+   2.8935984910254593
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "96359644198428064447398823138007385228792034786741351959624497": {
+  "digits": 62,
+  "C2_low": 15.374290629468582,
+  "C2_high": 15.4659122678708,
+  "C2_estimate_1e8": 15.420068795251607,
+  "estimate_inside": true,
+  "half_width_percent": 0.2971,
+  "R_to_1e8": 0.9996795831187844,
+  "single_A": [
+   5.330493890639098,
+   5.34635345188009
+  ],
+  "single_A2": [
+   2.885139627798711,
+   2.8937236445061014
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "231095746568270185143384103405878562620460573031351503383773477": {
+  "digits": 63,
+  "C2_low": 15.259614664052872,
+  "C2_high": 15.351093745269527,
+  "C2_estimate_1e8": 15.30611838670868,
+  "estimate_inside": true,
+  "half_width_percent": 0.2988,
+  "R_to_1e8": 0.9997185702619269,
+  "single_A": [
+   5.104674017924977,
+   5.119951901013395
+  ],
+  "single_A2": [
+   2.990183328445718,
+   2.999132709178849
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "5407349581410125712633844540248173033971808914697112204216340787": {
+  "digits": 64,
+  "C2_low": 15.533158320178613,
+  "C2_high": 15.628261620826278,
+  "C2_estimate_1e8": 15.581412125140536,
+  "estimate_inside": true,
+  "half_width_percent": 0.3052,
+  "R_to_1e8": 0.9997283575615927,
+  "single_A": [
+   5.399401199856131,
+   5.415905025599114
+  ],
+  "single_A2": [
+   2.8776116338532196,
+   2.886407350119379
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "54158916448308527230231425543277552259376213297795692349054140897": {
+  "digits": 65,
+  "C2_low": 15.283359669426268,
+  "C2_high": 15.378360677398172,
+  "C2_estimate_1e8": 15.3299988298062,
+  "estimate_inside": true,
+  "half_width_percent": 0.3098,
+  "R_to_1e8": 0.9996157703087173,
+  "single_A": [
+   5.385413610436942,
+   5.402125348289266
+  ],
+  "single_A2": [
+   2.8390084991823423,
+   2.847818363982125
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "388199510403085648597754664420443431300838383153745453816272719887": {
+  "digits": 66,
+  "C2_low": 15.672557106707101,
+  "C2_high": 15.77122843444697,
+  "C2_estimate_1e8": 15.721839373623245,
+  "estimate_inside": true,
+  "half_width_percent": 0.3138,
+  "R_to_1e8": 0.9996775279434252,
+  "single_A": [
+   5.392967924800402,
+   5.409917684191261
+  ],
+  "single_A2": [
+   2.907047418268695,
+   2.9161840856779113
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "2566969067249773974207434545724143608488131290621068750763263832827": {
+  "digits": 67,
+  "C2_low": 15.578744571018332,
+  "C2_high": 15.67801804271312,
+  "C2_estimate_1e8": 15.627907586057763,
+  "estimate_inside": true,
+  "half_width_percent": 0.3176,
+  "R_to_1e8": 0.9997158133477121,
+  "single_A": [
+   5.347778650736932,
+   5.36479046111845
+  ],
+  "single_A2": [
+   2.9139526703905676,
+   2.92322224071629
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "56453891883370049483123635539830033598510301330992482088539324264447": {
+  "digits": 68,
+  "C2_low": 15.564210683727195,
+  "C2_high": 15.66534151079512,
+  "C2_estimate_1e8": 15.61546919667856,
+  "estimate_inside": true,
+  "half_width_percent": 0.3238,
+  "R_to_1e8": 0.9996544222495736,
+  "single_A": [
+   5.442266850105782,
+   5.459919063788344
+  ],
+  "single_A2": [
+   2.860865223138031,
+   2.8701445557446013
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "879401199970472332632334973239284492748675639244392028599360326445187": {
+  "digits": 69,
+  "C2_low": 15.610735996274121,
+  "C2_high": 15.713906890888065,
+  "C2_estimate_1e8": 15.662593491868673,
+  "estimate_inside": true,
+  "half_width_percent": 0.3294,
+  "R_to_1e8": 0.999809092478567,
+  "single_A": [
+   5.2982322991468545,
+   5.315711264743143
+  ],
+  "single_A2": [
+   2.94696734143641,
+   2.9566894407831392
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "1962011926151331030416380572760168827872313521770898708848932996413597": {
+  "digits": 70,
+  "C2_low": 15.39456328080259,
+  "C2_high": 15.496806372565871,
+  "C2_estimate_1e8": 15.44594031092798,
+  "estimate_inside": true,
+  "half_width_percent": 0.331,
+  "R_to_1e8": 0.9996261443605297,
+  "single_A": [
+   5.351386168853497,
+   5.369127259213686
+  ],
+  "single_A2": [
+   2.8778191409965883,
+   2.8873597810867877
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "83576427611626087847558372656667894667506873479245285486963601990199297": {
+  "digits": 71,
+  "C2_low": 15.668482544553271,
+  "C2_high": 15.774928464453936,
+  "C2_estimate_1e8": 15.721687718228038,
+  "estimate_inside": true,
+  "half_width_percent": 0.3385,
+  "R_to_1e8": 0.9997181744205631,
+  "single_A": [
+   5.382288678820434,
+   5.400540244400819
+  ],
+  "single_A2": [
+   2.911939750440041,
+   2.9218142596856014
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "421626271360097453779881220445273004120599952635558163018074440788927857": {
+  "digits": 72,
+  "C2_low": 15.633178947676685,
+  "C2_high": 15.740410998855655,
+  "C2_estimate_1e8": 15.68576773177485,
+  "estimate_inside": true,
+  "half_width_percent": 0.3418,
+  "R_to_1e8": 0.9997353509705162,
+  "single_A": [
+   5.320942141292939,
+   5.339159686113989
+  ],
+  "single_A2": [
+   2.938825064277596,
+   2.9488868495607368
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "4280555524670724459990819787706298991115620266085624626128372194739163257": {
+  "digits": 73,
+  "C2_low": 16.00045720192338,
+  "C2_high": 16.11171248598896,
+  "C2_estimate_1e8": 16.056433444768828,
+  "estimate_inside": true,
+  "half_width_percent": 0.3465,
+  "R_to_1e8": 0.9997165296307845,
+  "single_A": [
+   5.4480305736220975,
+   5.4669384030741845
+  ],
+  "single_A2": [
+   2.9377579159089438,
+   2.94795364166615
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "56135211328654932835602821830148819979176532210867287933588229488818235357": {
+  "digits": 74,
+  "C2_low": 15.728838093845784,
+  "C2_high": 15.839846621650704,
+  "C2_estimate_1e8": 15.784155516038169,
+  "estimate_inside": true,
+  "half_width_percent": 0.3516,
+  "R_to_1e8": 0.9996483121925855,
+  "single_A": [
+   5.347871572492159,
+   5.36670994272357
+  ],
+  "single_A2": [
+   2.9421747051994718,
+   2.952538786615924
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ },
+ "272805277993475872145599122263155682350764676226115733023779362527855186407": {
+  "digits": 75,
+  "C2_low": 16.02518578379757,
+  "C2_high": 16.139313513631155,
+  "C2_estimate_1e8": 16.082701883491154,
+  "estimate_inside": true,
+  "half_width_percent": 0.3548,
+  "R_to_1e8": 0.9996531714974614,
+  "single_A": [
+   5.472329864549118,
+   5.491781500502811
+  ],
+  "single_A2": [
+   2.9294188949961186,
+   2.9398316426395814
+  ],
+  "method": "C2 = C(A) C(A+2) R; C by te Riele and Williams (2003) formula (3-2), T = 5e8",
+  "assumption": "Riemann hypothesis for L(s, chi_D1) and L(s, chi_D2)",
+  "date": "2026-12-06"
+ }
+}

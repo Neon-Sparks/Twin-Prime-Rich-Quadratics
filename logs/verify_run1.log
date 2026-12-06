@@ -1,0 +1,105 @@
+[sweep] 1,600 pairings: card 78 survivors, plain numpy 78 -> identical
+[sweep] card score vs Python on a sample: worst log difference 1.9e-06 -> ok
+[sweep] refined constants of A = 11264957: card C2 3.698808769 vs Python 3.698808769 -> ok
+[forced] 3,360 pairings: card 190 survivors, plain numpy 190 -> identical
+[forced] card score vs Python on a sample: worst log difference 4.2e-06 -> ok
+[forced] refined constants of A = 15563278889: card C2 7.989984531 vs Python 7.989984531 -> ok
+[forced, 5 left out] 3,360 pairings: card 59 survivors, plain numpy 59 -> identical
+[forced, 5 left out] card score vs Python on a sample: worst log difference 2.3e-06 -> ok
+[forced, 5 left out] refined constants of A = 16621215419: card C2 8.290427200 vs Python 8.290427200 -> ok
+[bigger sweep] 10,560 pairings: card 138 survivors, plain numpy 138 -> identical
+[bigger sweep] card score vs Python on a sample: worst log difference 2.3e-06 -> ok
+[bigger sweep] refined constants of A = 1463941637: card C2 7.150566034 vs Python 7.150566034 -> ok
+A = 41: C2 to 10^7, card 2.0702593, Python 2.0702593 -> ok
+A = 9167: C2 to 10^7, card 4.8318605, Python 4.8318605 -> ok
+A = 46127: C2 to 10^7, card 5.1908626, Python 5.1908626 -> ok
+SELFTEST PASS
+C:\Users\mrmal\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+A(100, 9999999937) = 3.5820   (te Riele and Williams: 3.5820)
+A(1000, 9999999937) = 0.6450   (te Riele and Williams: 0.6450)
+A(5000, 9999999937) = 0.2224   (te Riele and Williams: 0.2224)
+A(1000, 199999999949) = 0.7136   (te Riele and Williams: 0.7136)
+A = 41: [3.319486, 3.320054], exact 3.3197732 -> inside
+A = 132874279528931: [5.085127, 5.088950], exact 5.0870883 -> inside
+A = 3399714628553118047: [5.364526, 5.369657], exact 5.3670819 -> inside
+A = 7973353767905339111: [5.438917, 5.444212], exact 5.4415815 -> inside
+SELF-CHECK PASS
+C:\Users\mrmal\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+  1 digits: 0.87612 < C2 < 0.87635  (estimate 0.87623)
+  2 digits: 2.06986 < C2 < 2.07057  (estimate 2.07022)
+  3 digits: 3.74485 < C2 < 3.74659  (estimate 3.74579)
+  4 digits: 4.83025 < C2 < 4.83296  (estimate 4.83149)
+  5 digits: 5.18828 < C2 < 5.19153  (estimate 5.18977)
+  6 digits: 5.61482 < C2 < 5.61881  (estimate 5.61667)
+  7 digits: 7.07425 < C2 < 7.08014  (estimate 7.07749)
+  8 digits: 7.09725 < C2 < 7.10374  (estimate 7.10049)
+  9 digits: 7.40374 < C2 < 7.41125  (estimate 7.40731)
+ 10 digits: 8.27871 < C2 < 8.28786  (estimate 8.28323)
+ 11 digits: 8.80879 < C2 < 8.81932  (estimate 8.81424)
+ 12 digits: 9.19715 < C2 < 9.20907  (estimate 9.20306)
+ 13 digits: 9.49974 < C2 < 9.51293  (estimate 9.50655)
+ 14 digits: 9.98666 < C2 < 10.00084  (estimate 9.99430)
+ 15 digits: 9.99882 < C2 < 10.01425  (estimate 10.00659)
+ 16 digits: 10.61835 < C2 < 10.63524  (estimate 10.62670)
+ 17 digits: 10.91552 < C2 < 10.93445  (estimate 10.92520)
+ 18 digits: 11.17500 < C2 < 11.19531  (estimate 11.18553)
+ 19 digits: 11.62793 < C2 < 11.65028  (estimate 11.63899)
+ 20 digits: 11.86313 < C2 < 11.88734  (estimate 11.87421)
+ 21 digits: 12.21304 < C2 < 12.23872  (estimate 12.22595)
+ 22 digits: 12.19271 < C2 < 12.21937  (estimate 12.20601)
+ 23 digits: 12.69532 < C2 < 12.72386  (estimate 12.71053)
+ 24 digits: 12.87099 < C2 < 12.90200  (estimate 12.88618)
+ 25 digits: 13.27118 < C2 < 13.30425  (estimate 13.28745)
+ 26 digits: 13.18095 < C2 < 13.21433  (estimate 13.19763)
+ 27 digits: 13.39468 < C2 < 13.43031  (estimate 13.41172)
+ 28 digits: 13.27510 < C2 < 13.31188  (estimate 13.29397)
+ 29 digits: 13.74380 < C2 < 13.78268  (estimate 13.76317)
+ 30 digits: 13.54783 < C2 < 13.58763  (estimate 13.56770)
+ 31 digits: 13.67353 < C2 < 13.71490  (estimate 13.69416)
+ 32 digits: 13.55565 < C2 < 13.59783  (estimate 13.57658)
+ 33 digits: 13.76403 < C2 < 13.80882  (estimate 13.78692)
+ 34 digits: 13.79647 < C2 < 13.84209  (estimate 13.81943)
+ 35 digits: 13.90071 < C2 < 13.94823  (estimate 13.92463)
+ 36 digits: 13.65500 < C2 < 13.70268  (estimate 13.67902)
+ 37 digits: 13.99194 < C2 < 14.04223  (estimate 14.01690)
+ 38 digits: 13.93407 < C2 < 13.98473  (estimate 13.95928)
+ 39 digits: 14.05324 < C2 < 14.10682  (estimate 14.07948)
+ 40 digits: 14.27091 < C2 < 14.32557  (estimate 14.29890)
+ 41 digits: 14.09375 < C2 < 14.14970  (estimate 14.12131)
+ 42 digits: 14.48539 < C2 < 14.54340  (estimate 14.51511)
+ 43 digits: 14.29918 < C2 < 14.35779  (estimate 14.32878)
+ 44 digits: 14.47557 < C2 < 14.53627  (estimate 14.50622)
+ 45 digits: 14.57574 < C2 < 14.63881  (estimate 14.60717)
+ 46 digits: 14.35231 < C2 < 14.41551  (estimate 14.38356)
+ 47 digits: 14.47683 < C2 < 14.54277  (estimate 14.50934)
+ 48 digits: 14.71500 < C2 < 14.78222  (estimate 14.74927)
+ 49 digits: 14.61952 < C2 < 14.68784  (estimate 14.65372)
+ 50 digits: 14.58990 < C2 < 14.66002  (estimate 14.62495)
+ 51 digits: 15.14697 < C2 < 15.22126  (estimate 15.18347)
+ 52 digits: 14.69987 < C2 < 14.77320  (estimate 14.73627)
+ 53 digits: 14.83244 < C2 < 14.90821  (estimate 14.87049)
+ 54 digits: 14.91879 < C2 < 14.99616  (estimate 14.95655)
+ 55 digits: 15.03160 < C2 < 15.11107  (estimate 15.07068)
+ 56 digits: 14.96860 < C2 < 15.04905  (estimate 15.00958)
+ 57 digits: 15.08567 < C2 < 15.16853  (estimate 15.12676)
+ 58 digits: 15.27296 < C2 < 15.35807  (estimate 15.31557)
+ 59 digits: 15.26014 < C2 < 15.34582  (estimate 15.30358)
+ 60 digits: 15.67342 < C2 < 15.76360  (estimate 15.71851)
+ 61 digits: 15.16654 < C2 < 15.25510  (estimate 15.21048)
+ 62 digits: 15.37429 < C2 < 15.46591  (estimate 15.42007)
+ 63 digits: 15.25961 < C2 < 15.35109  (estimate 15.30612)
+ 64 digits: 15.53316 < C2 < 15.62826  (estimate 15.58141)
+ 65 digits: 15.28336 < C2 < 15.37836  (estimate 15.33000)
+ 66 digits: 15.67256 < C2 < 15.77123  (estimate 15.72184)
+ 67 digits: 15.57874 < C2 < 15.67802  (estimate 15.62791)
+ 68 digits: 15.56421 < C2 < 15.66534  (estimate 15.61547)
+ 69 digits: 15.61074 < C2 < 15.71391  (estimate 15.66259)
+ 70 digits: 15.39456 < C2 < 15.49681  (estimate 15.44594)
+ 71 digits: 15.66848 < C2 < 15.77493  (estimate 15.72169)
+ 72 digits: 15.63318 < C2 < 15.74041  (estimate 15.68577)
+ 73 digits: 16.00046 < C2 < 16.11171  (estimate 16.05643)
+ 74 digits: 15.72884 < C2 < 15.83985  (estimate 15.78416)
+ 75 digits: 16.02519 < C2 < 16.13931  (estimate 16.08270)
+DONE 75; 0 outside

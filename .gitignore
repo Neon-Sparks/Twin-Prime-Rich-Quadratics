@@ -4,4 +4,8 @@ results/*.tmp
 results/STOP
 logs/panel_*.log
 results/RUNNING
-.claude/handoffs/
+.claude/
+results/primes_to_*.npy
+node_modules/
+paper/*.tmp
+~$*

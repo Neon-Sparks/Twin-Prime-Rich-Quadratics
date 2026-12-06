@@ -213,7 +213,9 @@ def prod(xs):
 class Layout:
     """Everything about a search that does not need the card: residue lists, tables, values of pairings."""
 
-    def __init__(self, g1, g2, masks, forced=(), g1_outer=(), seed=0, label=""):
+    def __init__(self, g1, g2, masks, forced=(), g1_outer=(), seed=0, label="", choice=None):
+        """choice: optional {forced prime: residue}, a best class for each forced prime (version 2 of the search);
+        without it each forced prime gets a best class drawn at random from `seed` (version 1)."""
         self.label = label
         self.g1, self.g2, self.g1_outer = list(g1), list(g2), list(g1_outer)
         self.qs, self.forced = list(masks), list(forced)
@@ -222,8 +224,13 @@ class Layout:
         self.A0 = 0
         rng = random.Random(seed)
         mod = 1
+        self.choice = dict(choice) if choice else None
         for p in self.forced:                       # one best-class residue per forced prime, glued by CRT
-            r = rng.choice([a for a in range(p) if self.best_a(p)[a]])
+            if self.choice:
+                r = self.choice[p] % p
+                assert self.best_a(p)[r], f"{r} is not a best class mod {p}"
+            else:
+                r = rng.choice([a for a in range(p) if self.best_a(p)[a]])
             self.A0 += mod * ((r - self.A0) * pow(mod, -1, p) % p)
             mod *= p
         self.M1 = prod(self.g1 + self.g1_outer)

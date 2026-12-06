@@ -49,3 +49,58 @@ self-test pass.
 were given exact constants (two class numbers each, PARI, GRH). The winner is the same at every size and the order of
 the 5 never changes; the product to 10^8 is within 0.0092% of the exact value. Exact winners: 2 digits 2.0702226,
 5 digits 5.1898978, 9 digits 7.4075107, 11 digits 8.8140505.
+
+**Why C(A) and C(A+2) settle at about 5.2 and 2.7 from 29 digits (asked 6 Dec).** This is the search setup, not a
+property of the best A. At 3 and 5 every good A has one of D1, D2 divisible by p (w = 1). At 3 there is only one
+best class, A = 2 mod 3, and it always gives the bonus (factor 1.5) to C(A). At 5 there are two best classes:
+A = 2 mod 5 gives the bonus (1.25) to C(A), A = 4 mod 5 gives it to C(A+2). C2 is the same either way, because the
+factor in C2 depends only on w. So A mod 5 decides only how C2 is split: C(A)/C(A+2) is 1.55 to 2.27 at all 39
+sizes with A = 2 mod 5, and 1.01 to 1.45 at all 11 sizes with A = 4 mod 5. From 30 digits, 2 minutes covers only
+seed 0, and seed 0 always picks A = 2 mod 5 (also 6 mod 11, 3 mod 13), so every winner from 29 digits has the
+lopsided split. So the steady split of about 5.2 and 2.7 from 29 digits is a result of the fixed seed, not a
+property of the best twin-rich quadratics. (With A = 4 mod 5 and everything else the same, the same A would read
+about C(A) 4.16 and C(A+2) 3.375, with the same C2: the bouncing pattern seen below 29 digits.)
+
+**Same local factor is not the same search result.** The two best classes at 5 give exactly the same factor in C2,
+and by the Chinese remainder theorem the other primes are independent of the choice, so neither class has an
+advantage *on average*. But a search with a fixed setup, a finite range of D-digit numbers and 2 minutes sees one
+particular set of candidates, and a different set (another class at 5, other classes at 11, 13, ...) can hold a
+better or worse best A at a given size. So fixing the residues does not bias the expected C2, but it can change the
+maximum actually found at each size, in the same way that running another seed can. The rising C2 curve is a real
+finding; its size-to-size details carry this search noise.
+
+Run 2 (planned, T5 in TESTS.md): a different first combination for each size, the class at 5 alternating with the
+size, the other forced classes varied, the same 2 minutes, forced residues recorded with each winner, and the
+results compared with run 1.
+
+
+**Run 1 finished (6 Dec, 08:42 to 10:56; T3 PASS).** All 75 sizes have a winner with the right number of digits.
+Selected sizes (all of them: results/twin_record.md):
+
+| digits | best A | C2 | C(A) | C(A+2) |
+|---|---|---|---|---|
+| 12 | 767570509787 | 9.203 | 4.36 | 2.11 |
+| 15 | 344183445805007 | 10.007 | 4.47 | 2.24 |
+| 19 | 4191279680562035219 | 11.639 | 3.69 | 3.15 |
+| 20 | 79460340723241278959 | 11.874 | 3.79 | 3.13 |
+| 25 | 5634805804355721122390069 | 13.287 | 4.07 | 3.27 |
+| 30 | 353272255129221089340280320527 | 13.568 | 5.24 | 2.59 |
+| 35 | 51862444578647080321997614286464547 | 13.925 | 5.19 | 2.69 |
+| 40 | 1373395119225718146556904785904541726017 | 14.299 | 5.34 | 2.68 |
+| 45 | 299967652740030274695914040701165967993071567 | 14.607 | 5.30 | 2.76 |
+| 50 | 41337499043627760512217139656702302067517604357807 | 14.625 | 5.25 | 2.79 |
+| 55 | 5969027265674988892446148382154456230544245730363539387 | 15.071 | 5.28 | 2.86 |
+| 60 | 599677607683233036713176262371554696038225589029819596775507 | 15.719 | 5.36 | 2.93 |
+| 65 | 54158916448308527230231425543277552259376213297795692349054140897 | 15.330 | 5.39 | 2.84 |
+| 70 | 1962011926151331030416380572760168827872313521770898708848932996413597 | 15.446 | 5.36 | 2.88 |
+| 73 | 4280555524670724459990819787706298991115620266085624626128372194739163257 | 16.056 | 5.46 | 2.94 |
+| 75 | 272805277993475872145599122263155682350764676226115733023779362527855186407 | 16.083 | 5.48 | 2.93 |
+
+- C2 rises fast to 12 digits (9.20), then slowly: 11.87 at 20, 14.30 at 40, 15.72 at 60, 16.08 at 75 (the largest).
+  From about 30 digits each size gets one two-minute progression and the curve zigzags by a few tenths.
+- The best C(A) of any winner is 5.48 (75 digits), against about 5.8 for the best single quadratics of that size:
+  only about a quarter of the classes are best for the pair at each prime, against half for one quadratic.
+- Direct count of twin values for n < 100,000 (T3 iii): every size within 3 standard deviations, largest +2.3
+  (10 digits), mean +0.05, spread 0.87. Exact check of the finalists up to 36 digits (T4): winner and order never
+  change, largest difference 0.0104%.
+- Paper written from these results (paper/), with the repository at github.com/Neon-Sparks/Twin-Prime-Rich-Quadratics.

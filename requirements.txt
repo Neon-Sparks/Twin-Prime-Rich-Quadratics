@@ -1,0 +1,11 @@
+# Needed for everything
+numpy
+matplotlib
+
+# Needed to run searches, the self-test and the proven intervals (NVIDIA graphics card). The [ctk] extra brings the
+# CUDA parts CuPy needs; if NVIDIA's CUDA Toolkit 12 is already installed, plain cupy-cuda12x is enough.
+cupy-cuda12x[ctk]
+
+# Optional
+# gmpy2     fast BPSW prime test for the direct counts (twin_digits.py count); without it a slower test is used
+# cypari    exact values from class numbers (twin_verify.py exact / finalists, certify.py)

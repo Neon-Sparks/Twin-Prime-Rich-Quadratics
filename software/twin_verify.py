@@ -7,8 +7,8 @@ above. C(A) and C(A+2) are single constants of n^2 + n + A and n^2 + n + A + 2, 
   interval  te Riele and Williams (2003) formula (3-2) with T = 5 * 10^8: a proven range, assuming the Riemann
             hypothesis for L(s, chi_D) (reported proven, Lean, 20 November 2026)        (graphics card)
   exact     the class number formula with PARI's quadclassunit (assumes GRH), up to about 36 digits    (processor)
-Those tools live in the earlier project (PRIMES_LAB, default A:\\primes) and are run there in their own process, so
-their module names never mix with these.
+Both tools come from the earlier project and are kept here as software/bach_bound.py and software/certify.py; each
+runs in its own process.
 
   python software/twin_verify.py interval      proven range for every best A (the card; run when no search is running)
   python software/twin_verify.py exact [MAXD]  exact C2 from two class numbers for every best A up to MAXD digits (36)
@@ -30,11 +30,11 @@ R_LIMIT = 10 ** 8
 
 INTERVAL_HELPER = r'''
 import json, sys
-sys.path.insert(0, sys.argv[1] + r"\checks")
-import bach_bound as bb, gpu_deep as gd
-from gpu_under import cp
+sys.path.insert(0, sys.argv[1])
+import cupy as cp
+import bach_bound as bb
 T = 5 * 10 ** 8
-primes = gd.primes_upto(10 ** 9)
+primes = bb.primes_upto(10 ** 9)
 primes = primes[primes < 2 * T]
 pg = cp.asarray(primes)
 w = bb.Weights(T, primes)
@@ -51,7 +51,7 @@ try:
     k.SetPriorityClass(k.GetCurrentProcess(), 0x4000)     # below normal: never slows a search
 except Exception:
     pass
-sys.path.insert(0, sys.argv[1] + r"\checks")
+sys.path.insert(0, sys.argv[1])
 from cypari import pari
 pari.allocatemem(10 ** 9)
 import certify
@@ -73,9 +73,10 @@ def save(v):
 
 
 def helper(code, values):
-    """Run one of the helpers in the earlier project's folder; yields one dict per value."""
+    """Run one of the helpers in its own process (bach_bound.py and certify.py in software/); one dict per value."""
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
-    p = subprocess.Popen([sys.executable, "-c", code, _paths.LAB], cwd=_paths.LAB, stdin=subprocess.PIPE,
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = subprocess.Popen([sys.executable, "-c", code, here], cwd=here, stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE, text=True, env=env)
     p.stdin.write(json.dumps([str(v) for v in values]))
     p.stdin.close()
@@ -153,8 +154,31 @@ def exact(maxd=36):
     print("DONE")
 
 
+def _summarise(D, entry, sizes):
+    """Once every different finalist of a size has its exact value: is the winner, and the order, the same?"""
+    fs = entry["finalists"]
+    if "winner_same" in entry or len(fs) < len({e["A"] for e in sizes[D]["best"]}):
+        return
+    by8 = sorted(fs, key=lambda e: -e["C2_1e8"])
+    byx = sorted(fs, key=lambda e: -e["C2_exact"])
+    entry.update(winner_same=by8[0]["A"] == byx[0]["A"],
+                 order_same=[e["A"] for e in by8] == [e["A"] for e in byx],
+                 largest_rel_diff=max(abs(e["rel_diff"]) for e in fs),
+                 exact_winner=byx[0]["A"], exact_winner_C2=byx[0]["C2_exact"])
+    print(f"{D:>3} digits: winner {'kept' if entry['winner_same'] else 'CHANGED to ' + byx[0]['A']}"
+          f" (exact C2 {byx[0]['C2_exact']:.7f}); order of {len(fs)} "
+          f"{'same' if entry['order_same'] else 'changed'}; largest difference "
+          f"{100 * entry['largest_rel_diff']:.4f}%", flush=True)
+
+
+def _save_final(res):
+    with open(FINAL + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(res, f, indent=1)
+    os.replace(FINAL + ".tmp", FINAL)
+
+
 def finalists(maxd=36):
-    """Test T4: exact C2 for each size's 5 finalists (main run), so near-ties among them are settled."""
+    """Test T4: exact C2 for each size's finalists (main run; up to 5 different A), so near-ties are settled."""
     import twin_digits as td
     sizes = td.load().get("sizes", {})
     res = json.load(open(FINAL, encoding="utf-8")) if os.path.exists(FINAL) else {}
@@ -164,41 +188,30 @@ def finalists(maxd=36):
             continue
         done = {e["A"] for e in res.get(D, {}).get("finalists", []) if "C2_exact" in e}
         for b in rec["best"]:
-            if b["A"] not in done:
+            if b["A"] not in done and b["A"] not in {t["A"] for _, t in todo}:
                 todo.append((D, b))
-    if not todo:
-        print("nothing to do")
-        return
-    vals = []
-    for _, b in todo:
-        vals += [int(b["A"]), int(b["A"]) + 2]
-    got = {}
-    for r in helper(EXACT_HELPER, vals):
-        got[r["A"]] = r
-        for D, b in todo:
-            x = int(b["A"])
-            entry = res.setdefault(D, {"finalists": []})
-            if str(x) in got and str(x + 2) in got and b["A"] not in {e["A"] for e in entry["finalists"]}:
-                rr = tm.constants(x, R_LIMIT)["R"]
-                c2 = got[str(x)]["C_exact"] * got[str(x + 2)]["C_exact"] * rr
-                entry["finalists"].append({"A": b["A"], "C2_1e8": b["C2_1e8"], "C2_exact": c2,
-                                           "h_A": got[str(x)]["h"], "h_A2": got[str(x + 2)]["h"],
-                                           "rel_diff": (b["C2_1e8"] - c2) / c2})
-                fs = entry["finalists"]
-                if len(fs) == len(sizes[D]["best"]):           # all of this size's finalists are in: summarise
-                    by8 = sorted(fs, key=lambda e: -e["C2_1e8"])
-                    byx = sorted(fs, key=lambda e: -e["C2_exact"])
-                    entry.update(winner_same=by8[0]["A"] == byx[0]["A"],
-                                 order_same=[e["A"] for e in by8] == [e["A"] for e in byx],
-                                 largest_rel_diff=max(abs(e["rel_diff"]) for e in fs),
-                                 exact_winner=byx[0]["A"], exact_winner_C2=byx[0]["C2_exact"])
-                    print(f"{D:>3} digits: winner {'kept' if entry['winner_same'] else 'CHANGED to ' + byx[0]['A']}"
-                          f" (exact C2 {byx[0]['C2_exact']:.7f}); order of {len(fs)} "
-                          f"{'same' if entry['order_same'] else 'changed'}; largest difference "
-                          f"{100 * entry['largest_rel_diff']:.4f}%", flush=True)
-                with open(FINAL + ".tmp", "w", encoding="utf-8") as f:
-                    json.dump(res, f, indent=1)
-                os.replace(FINAL + ".tmp", FINAL)
+    if todo:
+        vals = []
+        for _, b in todo:
+            vals += [int(b["A"]), int(b["A"]) + 2]
+        got = {}
+        for r in helper(EXACT_HELPER, vals):
+            got[r["A"]] = r
+            for D, b in todo:
+                x = int(b["A"])
+                entry = res.setdefault(D, {"finalists": []})
+                if str(x) in got and str(x + 2) in got and b["A"] not in {e["A"] for e in entry["finalists"]}:
+                    rr = tm.constants(x, R_LIMIT)["R"]
+                    c2 = got[str(x)]["C_exact"] * got[str(x + 2)]["C_exact"] * rr
+                    entry["finalists"].append({"A": b["A"], "C2_1e8": b["C2_1e8"], "C2_exact": c2,
+                                               "h_A": got[str(x)]["h"], "h_A2": got[str(x + 2)]["h"],
+                                               "rel_diff": (b["C2_1e8"] - c2) / c2})
+                    _summarise(D, entry, sizes)
+                    _save_final(res)
+    for D in sorted(res, key=int):                     # sizes whose finalists were all in already
+        if D in sizes and int(D) <= maxd:
+            _summarise(D, res[D], sizes)
+    _save_final(res)
     print("DONE")
 
 
