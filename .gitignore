@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+results/*.tmp
+results/STOP
+logs/panel_*.log
+results/RUNNING

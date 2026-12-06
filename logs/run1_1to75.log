@@ -1,0 +1,12 @@
+version 1, run main: sizes 1 to 75, 2.0 min a size from 20 digits
+  1 digits: C2 = 0.87623  (C(A) 0.9422, C(A+2) 1.1207)  A = 5   [every odd A of this size, 3s]
+  2 digits: C2 = 2.07022  (C(A) 3.3198, C(A+2) 0.6281)  A = 41   [every odd A of this size, 1s]
+  3 digits: C2 = 3.74579  (C(A) 2.3488, C(A+2) 1.6182)  A = 809   [every odd A of this size, 1s]
+  4 digits: C2 = 4.83149  (C(A) 2.7399, C(A+2) 1.7705)  A = 9167   [every odd A of this size, 2s]
+  5 digits: C2 = 5.18977  (C(A) 3.0924, C(A+2) 1.6995)  A = 46127   [every odd A of this size, 4s]
+  6 digits: C2 = 5.61667  (C(A) 2.5920, C(A+2) 2.1703)  A = 388469   [every odd A of this size, 4s]
+  7 digits: C2 = 7.07749  (C(A) 2.7183, C(A+2) 2.6139)  A = 7685759   [every odd A of this size, 4s]
+  8 digits: C2 = 7.10049  (C(A) 3.5685, C(A+2) 1.9919)  A = 57616367   [every odd A of this size, 4s]
+  9 digits: C2 = 7.40731  (C(A) 4.1059, C(A+2) 1.8078)  A = 696774887   [every odd A of this size, 5s]
+ 10 digits: C2 = 8.28323  (C(A) 4.1877, C(A+2) 1.9791)  A = 6569261507   [every odd A of this size, 13s]
+ 11 digits: C2 = 8.81424  (C(A) 3.1707, C(A+2) 2.7817)  A = 61864771049   [every odd A of this size, 91s]

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin-rich quadratics: control panel</title>
+<style>
+  :root { --ink:#1d2733; --muted:#5d6b78; --line:#d9dee3; --paper:#f7f6f2; --card:#ffffff; --blue:#1f4e79;
+          --orange:#b5652e; --ok:#2e6b3f; --warn:#9a3b2c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--paper); }
+  header { padding:14px 22px; border-bottom:1px solid var(--line); background:var(--card); display:flex;
+           align-items:baseline; gap:18px; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; font-weight:600; }
+  header .sub { color:var(--muted); }
+  main { display:grid; grid-template-columns: 380px 1fr; gap:16px; padding:16px 22px; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  h2 { font-size:14px; margin:0 0 10px; font-weight:600; letter-spacing:.2px; }
+  label { display:flex; justify-content:space-between; align-items:center; margin:6px 0; gap:10px; }
+  input { width:120px; padding:5px 7px; border:1px solid var(--line); border-radius:5px; font:inherit; }
+  button { font:inherit; padding:6px 11px; border-radius:5px; border:1px solid var(--blue); background:var(--blue);
+           color:#fff; cursor:pointer; margin:3px 4px 3px 0; }
+  button.plain { background:#fff; color:var(--blue); }
+  button.stop { border-color:var(--warn); background:#fff; color:var(--warn); }
+  button:disabled { opacity:.45; cursor:default; }
+  .note { color:var(--muted); font-size:12.5px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+  .run { color:var(--ok); border-color:var(--ok); } .idle { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { padding:4px 7px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; position:sticky; top:0; background:var(--card); }
+  td.l, th.l { text-align:left; } td.a { font-family:Consolas, monospace; font-size:12px; text-align:left; }
+  .scroll { max-height:420px; overflow:auto; }
+  pre { margin:0; background:#f1f0eb; border-radius:6px; padding:9px 10px; max-height:300px; overflow:auto;
+        font:12px/1.4 Consolas, monospace; white-space:pre-wrap; }
+  img { max-width:100%; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .msg { min-height:18px; font-size:13px; margin-top:6px; } .err { color:var(--warn); }
+  .grid2 { display:grid; grid-template-columns:1fr; gap:16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Twin-rich quadratics</h1>
+  <span class="sub">best A for n² + n + A and n² + n + A + 2 at each number of digits</span>
+  <span id="gpu" class="note"></span>
+  <span id="jobpill" class="pill idle">idle</span>
+</header>
+<main>
+  <div class="grid2">
+    <section>
+      <h2>Search</h2>
+      <label>From digits <input id="d1" type="number" min="1" max="300" value="1"></label>
+      <label>To digits <input id="d2" type="number" min="1" max="300" value="75"></label>
+      <label>Minutes a size (20+ digits) <input id="minutes" type="number" min="0.1" max="600" step="0.5" value="2"></label>
+      <label>Seed <input id="seed" type="text" placeholder="blank = main run" value=""></label>
+      <div class="note">Blank seed: results go to the main run and sizes already done are skipped. "new" or a
+        number: a separate run with its own seeds. Sizes 1 to 12 always search every odd A.</div>
+      <div style="margin-top:8px">
+        <button data-act="run">Start search</button>
+        <button class="plain" data-act="plan">Show plan</button>
+      </div>
+      <div style="margin-top:4px">
+        <button class="stop" id="stop">Stop</button>
+        <button class="stop" id="kill">Stop now</button>
+      </div>
+      <div id="msg" class="msg"></div>
+    </section>
+    <section>
+      <h2>Checks and results</h2>
+      <button class="plain" data-act="selftest">Card self-test</button>
+      <button class="plain" data-act="cpu_checks">Processor checks</button>
+      <button class="plain" data-act="check_small">Check sizes 1–6</button>
+      <button class="plain" data-act="count">Count twin values</button>
+      <button class="plain" data-act="record">Rebuild table and graph</button>
+      <button class="plain" data-act="verify">Proven ranges</button>
+      <button class="plain" data-act="exact">Exact values (≤ 36 digits)</button>
+      <div class="note" style="margin-top:6px">One job at a time. Jobs marked "card" need the graphics card; do not
+        start them while another program is using it.</div>
+    </section>
+    <section>
+      <h2>Current job</h2>
+      <div id="jobinfo" class="note">none</div>
+      <pre id="log"></pre>
+    </section>
+    <section>
+      <h2>Recent jobs</h2>
+      <div id="history" class="note">none yet</div>
+    </section>
+  </div>
+  <div class="grid2">
+    <section>
+      <h2>Main run: best A at each size so far</h2>
+      <div class="scroll"><table id="tbl"><thead><tr><th>digits</th><th>C2</th><th>C(A)</th><th>C(A+2)</th>
+        <th class="l">A</th><th class="l">search</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section>
+      <h2>Graph <span class="note">(rebuild with "Rebuild table and graph")</span></h2>
+      <img id="fig" alt="graph of the best twin constant at each size" style="display:none">
+      <div id="nofig" class="note">no graph yet</div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let actions = {}, figTime = null;
+
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json", "X-Twin-Panel": "1"},
+                               body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || "refused");
+  return j;
+}
+function say(text, bad) { const m = $("#msg"); m.textContent = text; m.className = "msg" + (bad ? " err" : ""); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+document.querySelectorAll("button[data-act]").forEach(b => b.addEventListener("click", async () => {
+  const act = b.dataset.act;
+  const params = {d1: +$("#d1").value, d2: +$("#d2").value, minutes: +$("#minutes").value, seed: $("#seed").value.trim()};
+  if (actions[act] && actions[act].card && !confirm(`"${actions[act].what}" uses the graphics card. Start it?`)) return;
+  try { const r = await post("/api/start", {action: act, params}); say(`started: ${act} (log ${r.log})`); }
+  catch (e) { say(e.message, true); }
+  refresh();
+}));
+$("#stop").addEventListener("click", async () => { try { say((await post("/api/stop", {})).note); } catch (e) { say(e.message, true); } });
+$("#kill").addEventListener("click", async () => {
+  if (!confirm("Stop the job at once? Results of the size in progress are lost.")) return;
+  try { say((await post("/api/stop", {force: true})).note); } catch (e) { say(e.message, true); }
+});
+
+async function refresh() {
+  let s;
+  try { s = await (await fetch("/api/state", {cache: "no-store"})).json(); } catch (e) { return; }
+  actions = s.actions;
+  const g = s.gpu;
+  $("#gpu").textContent = g ? `${g.name}: ${g.util}% busy, ${(g.mem_used/1024).toFixed(1)} of ${(g.mem_total/1024).toFixed(1)} GB` : "card status unavailable";
+  const j = s.job;
+  $("#jobpill").textContent = j.running ? `running: ${j.action}` : "idle";
+  $("#jobpill").className = "pill " + (j.running ? "run" : "idle");
+  if (j.outside_search && !j.running) { $("#jobpill").textContent = "search running (started outside the panel)"; $("#jobpill").className = "pill run"; }
+  $("#jobinfo").textContent = j.action ?`${j.action}${j.running ? ` — running ${Math.floor(j.seconds/60)} min ${j.seconds%60} s` : " — finished"}${j.stop_requested ? " — stop requested" : ""}  (log: ${j.log})` : "none";
+  const pre = $("#log"), atEnd = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 4;
+  pre.textContent = s.log.join("\n");
+  if (atEnd) pre.scrollTop = pre.scrollHeight;
+  $("#history").innerHTML = s.history.length ? s.history.map(h => `${esc(h.started)} · ${esc(h.action)} · ${esc(h.status)}`).join("<br>") : "none yet";
+  const rows = Object.entries(s.main_run).sort((a, b) => +a[0] - +b[0]).map(([d, b]) =>
+    `<tr><td>${d}</td><td>${b.C2_1e8.toFixed(5)}</td><td>${b.C_A_1e8.toFixed(4)}</td><td>${b.C_A2_1e8.toFixed(4)}</td>` +
+    `<td class="a">${esc(b.A)}</td><td class="l">${esc(b.method)}</td></tr>`);
+  $("#tbl tbody").innerHTML = rows.join("") || `<tr><td colspan="6" class="l note">no sizes yet</td></tr>`;
+  if (s.figure && s.figure_time !== figTime) { figTime = s.figure_time; $("#fig").src = "/figure.png?t=" + figTime;
+    $("#fig").style.display = ""; $("#nofig").style.display = "none"; }
+}
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>
