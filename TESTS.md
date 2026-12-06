@@ -47,6 +47,21 @@ Predictions (not pass/fail):
 - Time: about 15 minutes for 1 to 12 digits, a few minutes for 13 to 19, and 56 x 2 minutes plus refining for 20 to 75:
   about 2.5 hours in all.
 
+**T4. The finalists by exact value** (`python software/twin_verify.py finalists 36`; asked for by the user on
+6 Dec after raising the truncation error). Each size keeps its best 5 candidates by the product to 10^8. For every
+size up to 36 digits, each of the 5 gets its exact C2 = C(A) C(A+2) R, with C(A) and C(A+2) from class numbers (PARI
+quadclassunit, assumes GRH) and R to 10^8 (within 5e-8). Reported, not pass/fail: whether the winner by the product to
+10^8 is still the winner by exact value, at how many sizes the order of the 5 changes, and the largest relative
+difference between the product to 10^8 and the exact value.
+PASS mark (a check that the exact values are sane): every exact C2 lies within 0.5% of its product to 10^8.
+Predictions: the winner stays the winner at every size; the order among the 5 changes at a few sizes at most (only
+where two finalists are within about 0.05%); the largest difference is below 0.1%.
+What this does not cover: a candidate dropped at an earlier stage (scored to 3,000, then 10^6, 10^7) that would have
+overtaken the winner with more primes. The winners' values at 10^6, 10^7 and 10^8 (T3 ii) show how much one moves.
+*Result so far (6 Dec, sizes 1 to 11; the rest follow as the run reaches them): PASS so far. The winner is the same by
+exact value at all 11 sizes and the order of the finalists never changes (5 a size; 3 at 1 digit, where only 3 odd A
+can give twins at all). Largest difference between the product to 10^8 and the exact value: 0.0092% (11 digits).*
+
 ## Where I was wrong
 - T1, first try: the layout test compared the first-pass score with the full product to 3000, but a layout scores only
   the primes it covers (group, filter and scoring primes), and its test layouts gave only 0 to 3 candidates. Not a

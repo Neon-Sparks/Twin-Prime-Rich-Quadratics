@@ -25,6 +25,7 @@ import _paths
 import twin_math as tm
 
 OUT = os.path.join(_paths.RESULTS, "twin_verified.json")
+FINAL = os.path.join(_paths.RESULTS, "twin_finalists.json")
 R_LIMIT = 10 ** 8
 
 INTERVAL_HELPER = r'''
@@ -44,6 +45,12 @@ for a in json.loads(sys.stdin.read()):
 
 EXACT_HELPER = r'''
 import json, sys
+try:
+    import ctypes
+    k = ctypes.windll.kernel32
+    k.SetPriorityClass(k.GetCurrentProcess(), 0x4000)     # below normal: never slows a search
+except Exception:
+    pass
 sys.path.insert(0, sys.argv[1] + r"\checks")
 from cypari import pari
 pari.allocatemem(10 ** 9)
@@ -146,10 +153,61 @@ def exact(maxd=36):
     print("DONE")
 
 
+def finalists(maxd=36):
+    """Test T4: exact C2 for each size's 5 finalists (main run), so near-ties among them are settled."""
+    import twin_digits as td
+    sizes = td.load().get("sizes", {})
+    res = json.load(open(FINAL, encoding="utf-8")) if os.path.exists(FINAL) else {}
+    todo = []
+    for D, rec in sorted(sizes.items(), key=lambda kv: int(kv[0])):
+        if int(D) > maxd or not rec.get("best"):
+            continue
+        done = {e["A"] for e in res.get(D, {}).get("finalists", []) if "C2_exact" in e}
+        for b in rec["best"]:
+            if b["A"] not in done:
+                todo.append((D, b))
+    if not todo:
+        print("nothing to do")
+        return
+    vals = []
+    for _, b in todo:
+        vals += [int(b["A"]), int(b["A"]) + 2]
+    got = {}
+    for r in helper(EXACT_HELPER, vals):
+        got[r["A"]] = r
+        for D, b in todo:
+            x = int(b["A"])
+            entry = res.setdefault(D, {"finalists": []})
+            if str(x) in got and str(x + 2) in got and b["A"] not in {e["A"] for e in entry["finalists"]}:
+                rr = tm.constants(x, R_LIMIT)["R"]
+                c2 = got[str(x)]["C_exact"] * got[str(x + 2)]["C_exact"] * rr
+                entry["finalists"].append({"A": b["A"], "C2_1e8": b["C2_1e8"], "C2_exact": c2,
+                                           "h_A": got[str(x)]["h"], "h_A2": got[str(x + 2)]["h"],
+                                           "rel_diff": (b["C2_1e8"] - c2) / c2})
+                fs = entry["finalists"]
+                if len(fs) == len(sizes[D]["best"]):           # all of this size's finalists are in: summarise
+                    by8 = sorted(fs, key=lambda e: -e["C2_1e8"])
+                    byx = sorted(fs, key=lambda e: -e["C2_exact"])
+                    entry.update(winner_same=by8[0]["A"] == byx[0]["A"],
+                                 order_same=[e["A"] for e in by8] == [e["A"] for e in byx],
+                                 largest_rel_diff=max(abs(e["rel_diff"]) for e in fs),
+                                 exact_winner=byx[0]["A"], exact_winner_C2=byx[0]["C2_exact"])
+                    print(f"{D:>3} digits: winner {'kept' if entry['winner_same'] else 'CHANGED to ' + byx[0]['A']}"
+                          f" (exact C2 {byx[0]['C2_exact']:.7f}); order of {len(fs)} "
+                          f"{'same' if entry['order_same'] else 'changed'}; largest difference "
+                          f"{100 * entry['largest_rel_diff']:.4f}%", flush=True)
+                with open(FINAL + ".tmp", "w", encoding="utf-8") as f:
+                    json.dump(res, f, indent=1)
+                os.replace(FINAL + ".tmp", FINAL)
+    print("DONE")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["interval"]:
         interval()
+    elif a[:1] == ["finalists"]:
+        finalists(int(a[1]) if len(a) > 1 else 36)
     elif a[:1] == ["exact"]:
         exact(int(a[1]) if len(a) > 1 else 36)
     else:

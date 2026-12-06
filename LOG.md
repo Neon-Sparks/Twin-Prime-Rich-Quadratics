@@ -44,3 +44,8 @@ self-test pass.
 - Euler's 41 is the best 2-digit A for twins too.
 - Sizes 1 to 6 agree with an independent processor search (T3 i, PASS).
 - My prediction that the winners would be balanced is wrong so far: most winners pair a very rich A with a modest A + 2.
+
+**Truncation check on the finalists (T4, asked for by the user).** For sizes 1 to 11, the 5 finalists of each size
+were given exact constants (two class numbers each, PARI, GRH). The winner is the same at every size and the order of
+the 5 never changes; the product to 10^8 is within 0.0092% of the exact value. Exact winners: 2 digits 2.0702226,
+5 digits 5.1898978, 9 digits 7.4075107, 11 digits 8.8140505.
