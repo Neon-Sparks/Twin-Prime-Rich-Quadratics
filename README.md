@@ -1,5 +1,8 @@
 # Twin-prime-rich quadratics
 
+[![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35259961-blue)](https://doi.org/10.6084/m9.figshare.35259961)
+
+
 Which A makes **n² + n + A** and **n² + n + A + 2** both prime most often, for each number of digits of A?
 
 For odd A both values are always odd. How often they are prime *together* is measured, in the long run, by their
